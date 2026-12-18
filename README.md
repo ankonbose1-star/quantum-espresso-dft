@@ -21,10 +21,10 @@ Start with Lesson 1 and work in order. Every lesson follows the same pattern:
 ## Lessons
 
 | Lesson | System | What you will learn | Status |
-|---|---|---|---|
-| 1 | MgO bulk | Plane-wave cutoff and k-point convergence | In progress |
-| 2 | MgO bulk | `vc-relax` and comparing the lattice parameter with experiment | Planned |
-| 3 | MgO bulk | DOS and PDOS: reading which orbitals form the bands | Planned |
+| --- | --- | --- | --- |
+| [1](01-mgo-bulk/01-convergence/README.md) | MgO bulk | Plane-wave cutoff and k-point convergence (production: ecutwfc 90 Ry, ecutrho 540 Ry, 8×8×8) | Complete (18 Dec 2026) |
+| [2](01-mgo-bulk/02-vc-relax/README.md) | MgO bulk | `vc-relax` and comparing the lattice parameter with experiment (PBE: 4.249 Å vs 4.212 Å) | Complete (18 Dec 2026) |
+| [3](01-mgo-bulk/03-dos-pdos/README.md) | MgO bulk | DOS and PDOS: reading which orbitals form the bands (PBE gap 4.48 eV vs experiment ~7.8 eV) | Complete (18 Dec 2026) |
 | 4 | LiF supercell | Building a vacancy supercell and relaxing both endpoints | Planned |
 | 5 | LiF supercell | Climbing-image NEB and checking endpoint symmetry | Planned |
 

@@ -12,6 +12,7 @@ Start with Lesson 1 and work in order. Every lesson follows the same pattern:
 
 1. **Crystal structure first** — what the material is before any input file.
 2. **Predict before you run** — what result you expect, and why.
+   The method, with worked examples, is in [PREDICTION_GUIDE.md](PREDICTION_GUIDE.md).
 3. **Input, explained** — what the important lines mean.
 4. **Run it** — the command, and roughly how long it took on a normal laptop.
 5. **Check your result** — the value or test that tells you it worked.

@@ -1,33 +1,105 @@
-# Lesson 2: MgO bulk — vc-relax and the lattice parameter
+# Lesson 2 — MgO vc-relax: the PBE lattice parameter
 
-> Status: Planned — starts after Lesson 1 convergence
+**Status: complete (18 December 2026).** Settings come from
+[Lesson 1](../01-convergence/README.md): ecutwfc = 90 Ry, ecutrho = 540 Ry,
+8×8×8 k-grid, SSSP PBE Efficiency pseudopotentials, 2-atom primitive cell
+(`ibrav = 2`, `nat = 2`). Starting lattice parameter: experimental
+A = 4.212 Å. Change `pseudo_dir` in `mgo_vcrelax.in` to your own path.
 
 ## 1. Crystal structure first
 
-<!-- What is the structure? Coordination, sites, primitive vs conventional cell.
-     Draw or describe it before showing any input file. -->
+Same rocksalt MgO primitive cell as Lesson 1: Mg at (0, 0, 0), O at
+(0.5, 0.5, 0.5) in crystal coordinates. The primitive cell *is* the infinite
+crystal under periodic boundary conditions, so relaxing its volume relaxes
+bulk MgO. The 8-atom conventional cell would give the same lattice
+parameter at roughly 4× the cost.
 
-## 2. Predict before you run
+## 2. Predict before running
 
-<!-- What result do you expect, and why? Write this BEFORE running. -->
+Lesson 1 ended with pressure P = +42.37 kbar at A = 4.212 Å. Pressure is a
+slope, P = −dE/dV: positive pressure means the energy still falls as volume
+grows, so vc-relax must expand the cell until P = 0. How far depends on
+stiffness. With bulk modulus B ≈ 160 GPa for MgO:
+
+- ΔV/V ≈ P/B = 4.2 GPa / 160 GPa ≈ 2.6%
+- ΔA/A ≈ 2.6% / 3 ≈ 0.87%
+- ΔA ≈ +0.037 Å, so A ≈ 4.25 Å
+
+PBE typically underbinds slightly (lattice ~1% too large); LDA does the
+opposite. Remember: **LDA small, PBE large.**
 
 ## 3. Input, explained
 
-<!-- Link the input file(s) in this folder and explain the important lines.
-     Name the pseudopotentials and where they came from. -->
+`mgo_vcrelax.in` differs from the Lesson 1 template in exactly the ways
+vc-relax requires:
 
-## 4. Run it
+- `calculation = 'vc-relax'`, new `prefix = 'MgO_vr'`
+- `etot_conv_thr` / `forc_conv_thr` now matter (they do nothing in `scf`)
+- `&IONS` with `ion_dynamics = 'bfgs'`
+- `&CELL` with `cell_dynamics = 'bfgs'`, target `press = 0.0` kbar,
+  `press_conv_thr = 0.5` kbar (0.5 kbar residual ≈ 0.0004 Å uncertainty
+  in A — far below the ~0.04 Å effect being measured)
+- Namelist order is fixed: `&CONTROL → &SYSTEM → &ELECTRONS → &IONS → &CELL`
 
-<!-- The exact command, and how long it took on your machine. -->
+Every line should be explainable by the person who wrote it. A line that
+arrived as an editor suggestion (`cell_factor = 2.0` in an early draft —
+it only pre-sizes FFT grids/memory for expected cell growth and changes no
+physics) was deleted rather than kept unexplained.
 
-## 5. Check your result
+## 4. Run
 
-<!-- The expected value or pass test, with its source. -->
+```bash
+time mpirun -np 4 pw.x -nk 4 -in mgo_vcrelax.in > MgO_vr.out
+```
 
-## 6. Common mistake
+Runtime on the author's laptop (i7-8565U, 4 MPI processes): 27.75 s wall,
+2 BFGS steps plus a final SCF at the relaxed structure. Raw output:
+[`outputs/MgO_vr.out`](outputs/MgO_vr.out).
 
-<!-- One real mistake from your own runs, and how a reader can spot it. -->
+## 5. Check the result
+
+With `ibrav = 2` the output reports primitive vectors and volume, not a
+single "A =" line. For the FCC primitive cell V = A³/4, so A = (4V)^⅓:
+
+| Quantity | Value |
+|---|---|
+| Final volume | 19.17928 Å³ |
+| Relaxed A = (4 × 19.17928)^⅓ | **4.249 Å** |
+| Experimental A | 4.212 Å |
+| Difference | +0.037 Å (+0.88%) |
+| Final pressure | 0.00 kbar |
+| Final energy | −75.53867977 Ry |
+| Energy gain vs A = 4.212 Å | −3.24 meV/atom |
+
+The estimate from Section 2 (+0.037 Å) matches the result (+0.037 Å):
+pressure plus bulk modulus really does predict the relaxation. The cell
+stayed cubic (final primitive vectors are the ideal FCC set), forces stayed
+zero by symmetry, and the energy gain is small — the E(V) curve is shallow
+near its minimum, which is why a 42 kbar pressure buys only 3.2 meV/atom.
+
+## 6. Common mistakes (all made in this lesson's drafts)
+
+- Missing `/` closing `&CELL` — namelists end with `/`, cards do not.
+- `&CELL` placed before `&ELECTRONS`/`&IONS` — namelist order is fixed.
+- Keeping a suggested line (`cell_factor`) without knowing what it does.
+- Leaving the old `prefix` (`MgO_30wfc`) on a 90 Ry vc-relax input.
+- Omitting `&CELL` entirely: QE defaults would run, but a default you did
+  not choose is a hidden decision.
 
 ## 7. Try it yourself
 
-<!-- One small change for the reader to make and explain. -->
+1. Predict, before running: with LDA pseudopotentials, will A come out
+   above or below 4.212 Å, and roughly by how much? Then test it.
+2. Restart vc-relax from A = 4.249 Å. How many BFGS steps now, and why?
+3. Estimate the bulk modulus from your own numbers: B ≈ P / (ΔV/V) using
+   Lesson 1's pressure and this lesson's volume change. Compare with
+   ~160 GPa.
+
+## Quick steps
+
+- Copy the converged template; change `calculation`, `prefix`, thresholds.
+- Add `&IONS` and `&CELL` (in that order, each closed with `/`).
+- Delete any line you cannot explain.
+- Run, check `JOB DONE`, final pressure, and BFGS convergence.
+- Extract A from the final volume: A = (4V)^⅓ for `ibrav = 2`.
+- Compare with experiment and with your pre-run estimate.

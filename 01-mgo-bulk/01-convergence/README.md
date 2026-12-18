@@ -1,6 +1,8 @@
 # Lesson 1: MgO bulk — cutoff and k-point convergence
 
-> Status: In progress
+> Status: Complete (18 December 2026)
+> Production settings chosen: `ecutwfc = 90 Ry`, `ecutrho = 540 Ry` (dual 6×),
+> k-grid `8×8×8`. Every number below comes from an output file in this folder.
 
 ## 1. Crystal structure first
 
@@ -11,50 +13,205 @@ surrounded by six Mg. The conventional cubic cell contains 8 atoms
 that is the cell used here, because a smaller cell means a faster calculation
 for exactly the same crystal.
 
-The experimental lattice parameter is about 4.21 Angstrom at room temperature.
-Keep that number in mind: Lesson 2 will compare the calculated value with it.
+With `ibrav = 2` (FCC primitive cell) and experimental lattice parameter
+A = 4.212 Å, Mg sits at crystal coordinates (0, 0, 0) and O at (0.5, 0.5, 0.5).
+Check the nearest-neighbour distance yourself: a periodic image of O lies at
+A(0, 0.5, 0), so the Mg–O distance is A/2 = 2.106 Å. The lattice parameter is
+held fixed in this lesson; Lesson 2 (vc-relax) will relax it and compare with
+experiment.
 
 ## 2. Predict before you run
 
-- As the plane-wave cutoff (`ecutwfc`) increases, the total energy should
-  decrease and then level off. Past the plateau, a higher cutoff only costs
-  computer time.
-- The same should happen as the k-point grid gets denser.
-- Oxygen usually sets the harder cutoff in an oxide, so check the SSSP
-  recommendation for O, not only for Mg, before choosing your scan range.
+Predictions recorded before running (honest versions, including the gaps):
+
+- "Energy will decrease as cutoff and k-grid increase, but I don't know why."
+  *Why:* raising `ecutwfc` only adds plane waves (½|k+G|² ≤ ecutwfc) to the
+  basis, so by the variational principle the energy can only fall, then
+  plateau. Denser k-sampling approximates the Brillouin-zone integral better,
+  so energy usually falls too — but k-point convergence is not variational,
+  and small non-monotonic wiggles are allowed.
+- "Which element sets the harder cutoff? I have no idea."
+  *Answer:* oxygen. Compact O 2p states are spread out in reciprocal space and
+  need high-G plane waves. Pseudopotential headers: O wfc_cutoff ≈ 46.6 Ry,
+  Mg ≈ 13.0 Ry.
+
+Pass criterion: successive total-energy change **< 1 meV/atom**, confirmed by
+the next step also passing. For this 2-atom cell that is < 2 meV/cell
+= 1.47×10⁻⁴ Ry. ΔE (meV/atom) = (E − E_previous) × 13605.7 / 2.
+Pressure is tracked alongside energy in every scan: energy convergence and
+stress convergence are different questions, and vc-relax trusts the stress.
 
 ## 3. Input, explained
 
-<!-- TODO (Ankon): write the input yourself, then explain the important lines
-     here: calculation, ecutwfc, ecutrho, occupations, K_POINTS, celldm/ibrav
-     or CELL_PARAMETERS, ATOMIC_SPECIES with pseudopotential names and source. -->
+Template input `MgO.in` (all scan inputs were generated from it by the loop
+in Section 4; `mgo_template.in` is the same file):
 
-Scan plan:
+```text
+&CONTROL
+    outdir = './MgO/'
+    pseudo_dir = '/home/ankon/pseudo/SSSP_PBE_Efficiency'
+    prefix = 'MgO_30wfc'
+    tprnfor = true
+    tstress = true
+    calculation = 'scf'
+/
+&SYSTEM
+    ibrav = 2
+    A = 4.212
+    nat = 2
+    ntyp = 2
+    ecutwfc = 30
+    ecutrho = 560
+    occupations = 'fixed'
+/
+&ELECTRONS
+    conv_thr = 1.0d-8
+    mixing_beta = 0.7
+/
+ATOMIC_SPECIES
+    Mg 24.305 Mg.pbe-n-kjpaw_psl.0.3.0.UPF
+    O 15.999 O.pbe-n-kjpaw_psl.0.1.UPF
+K_POINTS automatic
+    8 8 8 0 0 0
+ATOMIC_POSITIONS crystal
+    Mg 0.0 0.0 0.0
+    O 0.5 0.5 0.5
+```
 
-- Cutoff scan: `ecutwfc` = 30, 40, 50, 60, 70 Ry at a fixed k-point grid,
-  with `ecutrho = 8 x ecutwfc`.
-- k-point scan: 4x4x4, 6x6x6, 8x8x8, 10x10x10, 12x12x12 at the chosen cutoff.
-- One separate `ecutrho` check at the end, changing only `ecutrho`, so the
-  two cutoffs are not only ever changed together.
+Line-by-line essentials:
+
+- `calculation = 'scf'` — single-point energy at fixed geometry; the workhorse
+  of convergence tests. `etot_conv_thr`/`forc_conv_thr` do nothing here.
+- `pseudo_dir` — change this to your own SSSP PBE Efficiency folder.
+  Pseudopotentials are named, not redistributed in this repo.
+- `tprnfor` / `tstress` — print forces and stress. Forces should be zero by
+  symmetry (a free sanity check); stress need not be zero at the experimental
+  lattice parameter.
+- `ibrav = 2`, `A = 4.212` — FCC primitive cell, experimental lattice
+  parameter in Ångström.
+- `occupations = 'fixed'` — correct for insulating MgO; no smearing.
+  With no `nbnd`, only occupied bands are kept (8 valence electrons,
+  4 Kohn–Sham states), so no band gap can be read from these outputs.
+- `conv_thr = 1.0d-8` — tight enough that SCF noise cannot pollute
+  meV-scale energy differences.
+
+Scan design — **one variable at a time**:
+
+1. `ecutwfc` = 30–100 Ry, k-grid fixed 8×8×8, `ecutrho` fixed at 560 Ry
+   (high enough not to contaminate the scan).
+2. `ecutrho` = 360, 540, 720, 900 Ry (duals 4×, 6×, 8×, 10×) at
+   `ecutwfc = 90 Ry`, 8×8×8.
+3. k-grid 4×4×4 → 12×12×12 at `ecutwfc = 90 Ry`, `ecutrho = 540 Ry`.
 
 ## 4. Run it
 
-<!-- TODO (Ankon): exact command and runtime on your laptop for one SCF run. -->
+PWSCF v.7.5, 4 MPI processes on a laptop (i7-8565U, 16 GB). One SCF run
+takes roughly 5–15 s. Instead of hand-copying inputs, generate and run each
+scan with a bash loop + `sed` from the one template:
+
+```bash
+cp MgO.in mgo_template.in
+for e in 30 40 50 60 70 80 90 100; do
+  sed -e "s/ecutwfc = 30/ecutwfc = $e/" -e "s/MgO_30wfc/MgO_${e}wfc/" -e "/verbosity/d" \
+      mgo_template.in > mgo_ecut${e}.in
+done
+diff mgo_ecut30.in mgo_ecut50.in   # only prefix and ecutwfc may change
+for e in 30 40 50 60 70 80 90 100; do
+  echo "=== $e Ry ==="
+  time mpirun -np 4 pw.x -nk 4 -in mgo_ecut${e}.in > mgo_ecut${e}.out
+  grep -E "!    total energy|total   stress" mgo_ecut${e}.out
+done
+```
+
+The `ecutrho` and k-point scans use the same pattern, substituting
+`ecutrho = 560` or the `8 8 8 0 0 0` line instead (see `mgo_rho*.in`,
+`mgo_k*.in`). Safety rule: after generating inputs, always `diff` two of
+them — a loop with a wrong substitution makes eight wrong files as fast as
+eight right ones.
 
 ## 5. Check your result
 
-The settings are converged when increasing the cutoff (or the k-grid) changes
-the total energy by less than **1 meV per atom**. Plot energy difference vs
-cutoff and vs k-grid — the plateau is the lesson, not a single number.
+### 5.1 ecutwfc scan (ecutrho = 560 Ry, 8×8×8)
 
-## 6. Common mistake
+| ecutwfc (Ry) | E (Ry) | ΔE (meV/atom) | P (kbar) | wall time |
+|---|---|---|---|---|
+| 30 | −75.47391149 | — | −337.81 | 5.5 s |
+| 40 | −75.53441291 | −411.6 | +12.09 | 11.4 s |
+| 50 | −75.53678336 | −16.1 | +42.34 | 7.1 s |
+| 60 | −75.53719199 | −2.8 | +39.48 | 12.2 s |
+| 70 | −75.53787109 | −4.6 | +40.22 | 10.1 s |
+| 80 | −75.53816284 | −2.0 | +41.84 | 5.8 s |
+| 90 | −75.53820409 | −0.28 | +42.39 | 11.2 s |
+| 100 | −75.53821999 | −0.11 | +41.99 | 15.7 s |
 
-Changing two things at once. If `ecutwfc` and `ecutrho` always move together,
-you cannot tell which one your energy was actually sensitive to. This lesson
-ends with a separate `ecutrho` check for exactly that reason.
+Energy fell monotonically, as the variational argument requires. The huge
+30→40 Ry step is oxygen's basis becoming adequate. Steps then shrank
+non-smoothly (2.8, then 4.6 meV/atom) because FFT grids and plane-wave
+shells change in discrete jumps — hence the two-successive-steps rule.
+Criterion first met at 80→90 Ry, confirmed at 90→100 Ry.
+**Production: ecutwfc = 90 Ry** — far above the 46.6 Ry header suggestion.
+Suggested cutoffs are starting points, not convergence.
+
+Pressure lesson: P = −338 kbar at 30 Ry is unphysical Pulay stress from the
+incomplete basis. From 50 Ry onward P settled near +42 kbar. Positive
+pressure at the experimental lattice means the cell wants to expand — PBE's
+equilibrium lattice parameter is larger than 4.212 Å. Lesson 2 measures by
+how much.
+
+Sanity checks: forces exactly 0 by symmetry; 29 irreducible k-points from
+the 8×8×8 grid; SCF accuracy ~5×10⁻¹⁰ Ry.
+
+### 5.2 ecutrho scan (ecutwfc = 90 Ry, 8×8×8)
+
+| ecutrho (Ry) | dual | E (Ry) | P (kbar) | wall time |
+|---|---|---|---|---|
+| 360 | 4× | −75.53819754 | 42.37 | 6.3 s |
+| 540 | 6× | −75.53820321 | 42.37 | 7.0 s |
+| 720 | 8× | −75.53820280 | 42.40 | 13.8 s |
+| 900 | 10× | −75.53820174 | 42.40 | 13.9 s |
+
+Total spread across 360→900 Ry: 0.045 meV/atom — already converged at
+dual 4×. `ecutrho` only grids the charge density; it converges far earlier
+than `ecutwfc`. **Production: ecutrho = 540 Ry (dual 6×)** — one step of
+safety margin at half the cost of 8×.
+
+### 5.3 k-point scan (ecutwfc = 90 Ry, ecutrho = 540 Ry)
+
+| k-grid | E (Ry) | ΔE (meV/atom) | P (kbar) | wall time |
+|---|---|---|---|---|
+| 4×4×4 | −75.53726950 | — | 43.14 | 4.4 s |
+| 6×6×6 | −75.53817566 | −6.16 | 42.39 | 5.9 s |
+| 8×8×8 | −75.53820321 | −0.19 | 42.37 | 13.1 s |
+| 10×10×10 | −75.53820444 | −0.008 | 42.79 | 9.9 s |
+| 12×12×12 | −75.53820452 | −0.0005 | 42.89 | 18.3 s |
+
+Monotonic, no wiggle: an insulator with smooth bands converges fast in
+k-space. **Production: 8×8×8** (6×6×6 already passes on energy; 8×8×8 is
+the safety step for vc-relax stress).
+
+**Lesson 1 verdict:** ecutwfc = 90 Ry, ecutrho = 540 Ry, 8×8×8,
+E = −75.53820321 Ry, P = +42.37 kbar at A = 4.212 Å.
+
+## 6. Common mistakes (actually made here)
+
+- Changing two things at once. If `ecutwfc` and `ecutrho` always move
+  together (e.g. ecutrho = 8×ecutwfc), you cannot tell which one the energy
+  was sensitive to. Isolate variables; test `ecutrho` separately.
+- Filename case: QE tried to open `Mgo.in`; the file was `MgO.in`. Linux is
+  case-sensitive — `ls *.in` before scripting.
+- A stray `/` after `ATOMIC_SPECIES`: namelists end with `/`, cards do not.
+- Using `${e}` outside its `for` loop: the variable is empty there, so the
+  shell looked for a file literally named `mgo_ecut.out`.
+- Trusting the pseudopotential header cutoff as "converged" (46.6 Ry vs the
+  90 Ry actually needed), and declaring convergence from one small step.
 
 ## 7. Try it yourself
 
-Repeat one cutoff point with a much coarser k-grid (for example 2x2x2).
-How large is the energy error, and why is a coarse grid especially risky
-for a small primitive cell?
+1. Repeat one cutoff point with a much coarser k-grid (e.g. 2×2×2). How
+   large is the energy error, and why is a coarse grid especially risky for
+   a small primitive cell?
+2. Repeat the 90 Ry point with SSSP PBE *Precision* pseudopotentials.
+   How much do E and P move? (Different pseudopotential, different absolute
+   energy — compare differences, not absolutes.)
+3. Predict, then test: at `ecutwfc = 30 Ry`, what happens to P if you raise
+   only `ecutrho`? Does the Pulay stress care?

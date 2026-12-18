@@ -43,8 +43,21 @@ stress convergence are different questions, and vc-relax trusts the stress.
 
 ## 3. Input, explained
 
-Template input `MgO.in` (all scan inputs were generated from it by the loop
-in Section 4; `mgo_template.in` is the same file):
+Folder layout — one template input, one script, everything else generated
+or organised:
+
+```text
+01-convergence/
+  README.md                  this lesson
+  MgO.in                     the ONE template input (edit pseudo_dir)
+  scripts/convergence_scan.py  generates inputs, runs, parses, plots
+  data/convergence_results.csv every scan point, parsed from outputs/
+  figures/                   convergence graphs (SVG)
+  outputs/                   raw pw.x outputs (evidence for every number)
+  generated/                 scan inputs, recreated by the script (not committed)
+```
+
+Template input `MgO.in`:
 
 ```text
 &CONTROL
@@ -106,28 +119,22 @@ Scan design — **one variable at a time**:
 ## 4. Run it
 
 PWSCF v.7.5, 4 MPI processes on a laptop (i7-8565U, 16 GB). One SCF run
-takes roughly 5–15 s. Instead of hand-copying inputs, generate and run each
-scan with a bash loop + `sed` from the one template:
+takes roughly 5-15 s. Instead of hand-copying inputs, one Python script
+generates every scan point from the template, changing only one variable
+at a time:
 
 ```bash
-cp MgO.in mgo_template.in
-for e in 30 40 50 60 70 80 90 100; do
-  sed -e "s/ecutwfc = 30/ecutwfc = $e/" -e "s/MgO_30wfc/MgO_${e}wfc/" -e "/verbosity/d" \
-      mgo_template.in > mgo_ecut${e}.in
-done
-diff mgo_ecut30.in mgo_ecut50.in   # only prefix and ecutwfc may change
-for e in 30 40 50 60 70 80 90 100; do
-  echo "=== $e Ry ==="
-  time mpirun -np 4 pw.x -nk 4 -in mgo_ecut${e}.in > mgo_ecut${e}.out
-  grep -E "!    total energy|total   stress" mgo_ecut${e}.out
-done
+python3 scripts/convergence_scan.py            # generate 17 inputs in generated/
+python3 scripts/convergence_scan.py --run      # generate + run pw.x + analyse
+python3 scripts/convergence_scan.py --analyse  # parse outputs/ -> CSV + figures
 ```
 
-The `ecutrho` and k-point scans use the same pattern, substituting
-`ecutrho = 560` or the `8 8 8 0 0 0` line instead (see `mgo_rho*.in`,
-`mgo_k*.in`). Safety rule: after generating inputs, always `diff` two of
-them — a loop with a wrong substitution makes eight wrong files as fast as
-eight right ones.
+The script substitutes only `prefix`, `ecutwfc`, `ecutrho` and the
+`K_POINTS` line, and removes `verbosity`. Verify it yourself: generate the
+inputs and `diff` any two — only the intended lines may change. A generator
+with a wrong substitution makes seventeen wrong files as fast as seventeen
+right ones. (The original scans were run with an equivalent bash
+`for` loop + `sed`; the script reproduces those inputs exactly.)
 
 ## 5. Check your result
 
@@ -158,6 +165,8 @@ pressure at the experimental lattice means the cell wants to expand — PBE's
 equilibrium lattice parameter is larger than 4.212 Å. Lesson 2 measures by
 how much.
 
+![ecutwfc convergence](figures/ecutwfc.svg)
+
 Sanity checks: forces exactly 0 by symmetry; 29 irreducible k-points from
 the 8×8×8 grid; SCF accuracy ~5×10⁻¹⁰ Ry.
 
@@ -175,6 +184,8 @@ dual 4×. `ecutrho` only grids the charge density; it converges far earlier
 than `ecutwfc`. **Production: ecutrho = 540 Ry (dual 6×)** — one step of
 safety margin at half the cost of 8×.
 
+![ecutrho convergence](figures/ecutrho.svg)
+
 ### 5.3 k-point scan (ecutwfc = 90 Ry, ecutrho = 540 Ry)
 
 | k-grid | E (Ry) | ΔE (meV/atom) | P (kbar) | wall time |
@@ -188,6 +199,8 @@ safety margin at half the cost of 8×.
 Monotonic, no wiggle: an insulator with smooth bands converges fast in
 k-space. **Production: 8×8×8** (6×6×6 already passes on energy; 8×8×8 is
 the safety step for vc-relax stress).
+
+![k-point convergence](figures/kpoints.svg)
 
 **Lesson 1 verdict:** ecutwfc = 90 Ry, ecutrho = 540 Ry, 8×8×8,
 E = −75.53820321 Ry, P = +42.37 kbar at A = 4.212 Å.

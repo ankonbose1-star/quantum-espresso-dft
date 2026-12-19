@@ -31,6 +31,18 @@ Start with Lesson 1 and work in order. Every lesson follows the same pattern:
 
 Earlier practice work (SnTe convergence, MoS2 adsorption) is kept separately
 under `00-earlier-practice/` and labelled honestly, including its limitations.
+Folders for planned lessons (`02-lif-neb/`) contain only a short README until
+the lesson is done — nothing there is a result yet. A band-structure lesson
+for MgO is planned after the LiF lessons; Lesson 3 covers DOS/PDOS and why
+the PBE gap (4.48 eV) underestimates experiment (~7.8 eV).
+
+File names are kept exactly as the calculations were run, including mixed
+capitalisation (`MgO_scf.in`, `MgO_DOS.in`) — renaming them afterwards would
+break the link between an input, its output, and the lesson text. On Linux,
+file names are case-sensitive; that is one of the mistakes Lesson 3 records.
+
+Python scripts in the lessons need only `numpy` and `matplotlib`:
+`pip install -r requirements.txt`.
 
 ## Ground rules I follow here
 

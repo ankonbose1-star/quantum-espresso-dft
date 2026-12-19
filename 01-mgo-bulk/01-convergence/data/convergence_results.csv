@@ -12,7 +12,7 @@ ecutrho,540,-75.53820321,-0.0386,42.37,yes - production choice,outputs/mgo_rho54
 ecutrho,720,-75.5382028,0.0028,42.4,yes - confirmation,outputs/mgo_rho720.out
 ecutrho,900,-75.53820174,0.0072,42.4,yes - confirmation,outputs/mgo_rho900.out
 kpoints,4,-75.5372695,,43.14,no,outputs/mgo_k4.out
-kpoints,6,-75.53817566,-6.1645,42.39,"passes energy, no safety margin",outputs/mgo_k6.out
+kpoints,6,-75.53817566,-6.1645,42.39,"no - within 0.20 meV/atom of densest, step rule not yet passed",outputs/mgo_k6.out
 kpoints,8,-75.53820321,-0.1874,42.37,yes - production choice,outputs/mgo_k8.out
 kpoints,10,-75.53820444,-0.0084,42.79,yes - confirmation,outputs/mgo_k10.out
 kpoints,12,-75.53820452,-0.0005,42.89,yes - confirmation,outputs/mgo_k12.out

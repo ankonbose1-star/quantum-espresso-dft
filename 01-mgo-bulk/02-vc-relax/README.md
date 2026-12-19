@@ -4,7 +4,7 @@
 [Lesson 1](../01-convergence/README.md): ecutwfc = 90 Ry, ecutrho = 540 Ry,
 8×8×8 k-grid, SSSP PBE Efficiency pseudopotentials, 2-atom primitive cell
 (`ibrav = 2`, `nat = 2`). Starting lattice parameter: experimental
-A = 4.212 Å. Change `pseudo_dir` in `mgo_vcrelax.in` to your own path.
+A = 4.212 Å. Change `pseudo_dir` in `MgO_vr.in` to your own path.
 
 ## 1. Crystal structure first
 
@@ -30,7 +30,7 @@ opposite. Remember: **LDA small, PBE large.**
 
 ## 3. Input, explained
 
-`mgo_vcrelax.in` differs from the Lesson 1 template in exactly the ways
+`MgO_vr.in` differs from the Lesson 1 template in exactly the ways
 vc-relax requires:
 
 - `calculation = 'vc-relax'`, new `prefix = 'MgO_vr'`
@@ -49,11 +49,13 @@ physics) was deleted rather than kept unexplained.
 ## 4. Run
 
 ```bash
-time mpirun -np 4 pw.x -nk 4 -in mgo_vcrelax.in > MgO_vr.out
+time mpirun -np 4 pw.x -nk 4 -in MgO_vr.in > MgO_vr.out
 ```
 
 Runtime on the author's laptop (i7-8565U, 4 MPI processes): 27.75 s wall,
-2 BFGS steps plus a final SCF at the relaxed structure. Raw output:
+3 BFGS moves (4 optimisation SCF evaluations: P = 42.47 → 7.75 →
+−0.23 → −0.07 kbar, the last with energy error 1.8×10⁻⁸ Ry) plus a
+final SCF at the relaxed structure (P = 0.00 kbar) — 5 SCF runs total. Raw output:
 [`outputs/MgO_vr.out`](outputs/MgO_vr.out).
 
 ## 5. Check the result

@@ -70,7 +70,9 @@ python3 scripts/plot_dos.py
 
 Note dos.x/projwfc.x read the namelist from standard input (`<`), unlike
 pw.x's `-in`. Runtimes on the author's laptop (i7-8565U): scf 12.14 s,
-nscf 72.46 s (145 irreducible k-points), dos.x 65.57 s, projwfc.x 5.40 s.
+nscf 72.46 s (145 irreducible k-points (MgO is a direct-gap insulator at Γ and the
+16×16×16 grid is Γ-centred, so the mesh contains the band extrema; a
+shifted grid or an indirect-gap material can miss them in an nscf mesh)), dos.x 65.57 s, projwfc.x 5.40 s.
 Raw outputs in [`outputs/`](outputs/), DOS data in [`data/`](data/).
 
 ## 5. Check the result
@@ -110,7 +112,7 @@ placed it near the conduction band. The figure sets zero at the VBM
   (30/560 Ry) into both inputs. `diff` between related inputs exposes
   this class of error immediately.
 - `nbnd = 16` added to the scf file instead of the nscf file.
-- Energy window −10 to +10 eV would have cut the O 2s band in half and
+- Energy window −10 to +10 eV would have missed nearly the entire O 2s band (−11.8 to −10.2 eV) and
   shown almost no conduction band. Choose the window from the
   eigenvalues, not by habit.
 - `fildos` in the projwfc input (it is `filpdos`); misspelled
@@ -118,14 +120,14 @@ placed it near the conduction band. The figure sets zero at the VBM
   and the real fix was deleting those lines so tetrahedra apply.
 - `dox.x` is not a program; it is `dos.x`.
 - Missing newline after the final `/` of a namelist file
-  (`cat` shows `/%`): dos.x/projwfc.x stop with "reading dos namelist".
+  (`cat` shows `/%` in zsh; bash shows no marker): dos.x/projwfc.x stop with "reading dos namelist".
   Fix: `echo >> file.in`.
 - Filename case: `MgO_DOS.in` / `MgO_PDOS.in` are not `MgO_dos.in` /
   `MgO_pdos.in` on Linux.
 
 ## 7. Try it yourself
 
-1. Add `degauss = 0.01` to `MgO_DOS.in`, rerun dos.x, and watch DOS
+1. Add `degauss = 0.01` to `MgO_DOS.in` (note: dos.x `degauss` is in Ry, so 0.01 Ry ≈ 0.136 eV), rerun dos.x, and watch DOS
    tails appear inside the gap. How small does the apparent gap become?
 2. Repeat the nscf with an 8×8×8 grid and compare the DOS peak shapes.
    Which features need the dense grid?

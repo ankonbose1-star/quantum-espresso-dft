@@ -1,5 +1,6 @@
 # Quantum ESPRESSO scratch and wavefunction data — never commit these
 outdir/
+MgO/
 tmp/
 *.save/
 *.wfc*

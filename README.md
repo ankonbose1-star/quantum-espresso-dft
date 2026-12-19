@@ -29,8 +29,9 @@ Start with Lesson 1 and work in order. Every lesson follows the same pattern:
 | 4 | LiF supercell | Building a vacancy supercell and relaxing both endpoints | Planned |
 | 5 | LiF supercell | Climbing-image NEB and checking endpoint symmetry | Planned |
 
-Earlier practice work (SnTe convergence, MoS2 adsorption) is kept separately
-under `00-earlier-practice/` and labelled honestly, including its limitations.
+Earlier practice work (SnTe convergence, MoS2 adsorption) is described under
+`00-earlier-practice/`; those files are not uploaded yet, only the README
+labelling their limitations.
 Folders for planned lessons (`02-lif-neb/`) contain only a short README until
 the lesson is done — nothing there is a result yet. A band-structure lesson
 for MgO is planned after the LiF lessons; Lesson 3 covers DOS/PDOS and why
@@ -54,9 +55,13 @@ Python scripts in the lessons need only `numpy` and `matplotlib`:
 
 ## Tools
 
-- Quantum ESPRESSO (`pw.x`, `dos.x`, `projwfc.x`, `neb.x`)
-- SSSP pseudopotentials (Efficiency set, PBE) — check the SSSP page for the
-  recommended cutoffs for your elements before you run.
+- Quantum ESPRESSO v.7.5 (`pw.x`, `dos.x`, `projwfc.x`, `neb.x`)
+- SSSP pseudopotentials (Efficiency set, PBE;
+  https://www.materialscloud.org/discover/sssp) — check the SSSP page for
+  the recommended cutoffs for your elements before you run.
+- Experimental MgO reference values used for comparison (not calculated
+  here): lattice parameter A = 4.212 Å (room temperature), bulk modulus
+  B ≈ 160 GPa, band gap ≈ 7.8 eV.
 
 ## About me
 

@@ -80,9 +80,33 @@ def run(inputs: list[Path], np: int) -> None:
 
 def parse(out: Path) -> tuple[float, float]:
     text = out.read_text()
-    energy = float(re.search(r"!\s+total energy\s+=\s+(-[\d.]+)", text).group(1))
-    pressure = float(re.search(r"P=\s+(-?[\d.]+)", text).group(1))
-    return energy, pressure
+    if "JOB DONE" not in text:
+        raise ValueError(f"{out}: no JOB DONE - run did not finish cleanly")
+    e_match = re.search(r"!\s+total energy\s+=\s+(-[\d.]+)", text)
+    p_match = re.search(r"P=\s+(-?[\d.]+)", text)
+    if e_match is None or p_match is None:
+        raise ValueError(f"{out}: could not find final energy/pressure")
+    return float(e_match.group(1)), float(p_match.group(1))
+
+
+# Verdicts from Lesson 1 (criterion: |dE| < 1 meV/atom, two successive steps).
+# "production choice" = the value carried into later lessons; points beyond it
+# are confirmations that the plateau is real, not values anyone should pay for.
+CHOSEN = {"ecutwfc": 90, "ecutrho": 540, "kpoints": 8}
+STATUS_NOTES = {
+    ("ecutrho", 360): "yes - already converged (dual 4x)",
+    ("kpoints", 6): "no - within 0.20 meV/atom of densest, step rule not yet passed",
+}
+
+
+def status(scan: str, value: int) -> str:
+    if (scan, value) in STATUS_NOTES:
+        return STATUS_NOTES[(scan, value)]
+    if value == CHOSEN[scan]:
+        return "yes - production choice"
+    if value > CHOSEN[scan]:
+        return "yes - confirmation"
+    return "no"
 
 
 def analyse() -> None:
@@ -96,6 +120,7 @@ def analyse() -> None:
                            "kpoints": "k"}[scan]]
             rows.append(dict(scan=scan, value=value, energy_Ry=energy,
                              dE_meV_per_atom=de, pressure_kbar=pressure,
+                             converged=status(scan, value),
                              output=f"outputs/{point['name']}.out"))
             prev = energy
     csv_path = ROOT / "data" / "convergence_results.csv"
@@ -130,8 +155,8 @@ def plot(rows: list[dict]) -> None:
         ax1.set_ylabel("E - E(last point) (meV/atom)", color="#1f4e79")
         ax1.tick_params(axis="y", labelcolor="#1f4e79")
         if scan == "ecutwfc":
-            ax1.set_ylim(-5, 60)  # 30 Ry point is ~440 meV/atom, off scale
-            ax1.annotate("30 Ry: +440 meV/atom\n(off scale)", xy=(30, 55),
+            ax1.set_ylim(-5, 60)  # 30 Ry point is +437.5 meV/atom, off scale
+            ax1.annotate("30 Ry: +437.5 meV/atom\n(off scale)", xy=(30, 55),
                          fontsize=8, color="#1f4e79")
         ax2 = ax1.twinx()
         ax2.plot(x, [r["pressure_kbar"] for r in pts], "s--",
@@ -139,6 +164,9 @@ def plot(rows: list[dict]) -> None:
         ax2.set_ylabel("Pressure (kbar)", color="#7d6608")
         ax2.tick_params(axis="y", labelcolor="#7d6608")
         ax1.set_title(f"MgO bulk: {title}")
+        h1, l1 = ax1.get_legend_handles_labels()
+        h2, l2 = ax2.get_legend_handles_labels()
+        ax1.legend(h1 + h2, l1 + l2, fontsize=8, loc="best")
         ax1.grid(alpha=0.3)
         fig.tight_layout()
         out = fig_dir / f"{scan}.svg"

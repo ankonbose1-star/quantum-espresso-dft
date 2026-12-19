@@ -25,7 +25,8 @@ experiment.
 Predictions recorded before running (honest versions, including the gaps):
 
 - "Energy will decrease as cutoff and k-grid increase, but I don't know why."
-  *Why:* raising `ecutwfc` only adds plane waves (½|k+G|² ≤ ecutwfc) to the
+  *Why:* raising `ecutwfc` only adds plane waves (|k+G|² ≤ ecutwfc in Rydberg atomic units, QE's units —
+  equivalently ħ²|k+G|²/2m ≤ E_cut) to the
   basis, so by the variational principle the energy can only fall, then
   plateau. Denser k-sampling approximates the Brillouin-zone integral better,
   so energy usually falls too — but k-point convergence is not variational,
@@ -160,7 +161,9 @@ Criterion first met at 80→90 Ry, confirmed at 90→100 Ry.
 Suggested cutoffs are starting points, not convergence.
 
 Pressure lesson: P = −338 kbar at 30 Ry is unphysical Pulay stress from the
-incomplete basis. From 50 Ry onward P settled near +42 kbar. Positive
+incomplete basis. P still swings by ~3 kbar between 50 and 60 Ry
+(42.34 → 39.48 kbar) and only settles within ~0.4 kbar of +42 kbar at
+90–100 Ry — stress converges more slowly than energy. Positive
 pressure at the experimental lattice means the cell wants to expand — PBE's
 equilibrium lattice parameter is larger than 4.212 Å. Lesson 2 measures by
 how much.
@@ -179,9 +182,13 @@ the 8×8×8 grid; SCF accuracy ~5×10⁻¹⁰ Ry.
 | 720 | 8× | −75.53820280 | 42.40 | 13.8 s |
 | 900 | 10× | −75.53820174 | 42.40 | 13.9 s |
 
-Total spread across 360→900 Ry: 0.045 meV/atom — already converged at
-dual 4×. `ecutrho` only grids the charge density; it converges far earlier
-than `ecutwfc`. **Production: ecutrho = 540 Ry (dual 6×)** — one step of
+Total spread across the four points above: 0.039 meV/atom (0.045 including
+the 560 Ry anchor from the ecutwfc scan) — already converged at dual 4×.
+Note `ecutrho` is 4–10× *larger* than `ecutwfc`; what converged immediately
+is the dual ratio, because 4× already represents the smooth |ψ|² density
+and higher duals only refine the PAW augmentation charges and the
+real-space XC grid. The tiny upticks at 720/900 Ry are normal: `ecutrho`
+is not strictly variational. **Production: ecutrho = 540 Ry (dual 6×)** — one step of
 safety margin at half the cost of 8×.
 
 ![ecutrho convergence](figures/ecutrho.svg)
@@ -197,8 +204,14 @@ safety margin at half the cost of 8×.
 | 12×12×12 | −75.53820452 | −0.0005 | 42.89 | 18.3 s |
 
 Monotonic, no wiggle: an insulator with smooth bands converges fast in
-k-space. **Production: 8×8×8** (6×6×6 already passes on energy; 8×8×8 is
-the safety step for vc-relax stress).
+k-space. Two ways to judge a point, kept consistent in the CSV: the
+*successive step* (E_n − E_{n−1}, the two-step rule above) and the
+*backward error* vs the densest run (E_n − E_last, what the plots show).
+By backward error 6×6×6 is already within 0.20 meV/atom of 12×12×12 —
+just as ecutwfc = 80 Ry is within 0.39 meV/atom of 100 Ry — but neither
+passes the two-successive-steps rule at that point (4→6 is −6.16;
+70→80 is −2.0 meV/atom). **Production: 8×8×8**, the first grid that
+passes the step rule with a safety margin for vc-relax stress.
 
 ![k-point convergence](figures/kpoints.svg)
 

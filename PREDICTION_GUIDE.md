@@ -47,7 +47,7 @@ What happens to the total energy?
 <details>
 <summary>Answer and mechanism</summary>
 
-**B.** Raising `ecutwfc` only *adds* plane waves (½|k+G|² ≤ ecutwfc) to
+**B.** Raising `ecutwfc` only *adds* plane waves (|k+G|² ≤ ecutwfc in Rydberg atomic units) to
 the basis. A larger variational space can only lower (or keep) the total
 energy, until extra waves change nothing — the plateau. In Lesson 1 the
 energy fell monotonically, −75.4739 → −75.5382 Ry. Note the step sizes

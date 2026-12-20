@@ -27,14 +27,13 @@ Start with Lesson 1 and work in order. Every lesson follows the same pattern:
 | [2](01-mgo-bulk/02-vc-relax/README.md) | MgO bulk | `vc-relax` and comparing the lattice parameter with experiment (PBE: 4.249 Å vs 4.212 Å) | Complete (18 Dec 2026) |
 | [3](01-mgo-bulk/03-dos-pdos/README.md) | MgO bulk | DOS and PDOS: reading which orbitals form the bands (PBE gap 4.48 eV vs experiment ~7.8 eV) | Complete (18 Dec 2026) |
 | [4](02-lif-neb/01-vacancy-endpoints/README.md) | LiF supercell | PBEsol convergence and lattice (4.007 Å vs 4.03 Å), charged Li⁺ vacancy, relaxing both endpoints (energies equal within 0.003 meV) | Complete (20 Dec 2026) |
-| 5 | LiF supercell | Climbing-image NEB migration barrier between the Lesson 4 endpoints | Planned |
+| [5](02-lif-neb/02-neb/README.md) | LiF supercell | Climbing-image NEB migration barrier between the Lesson 4 endpoints (0.669 eV) | Complete (20 Dec 2026) |
 
 Earlier practice work (SnTe convergence, MoS2 adsorption) is described under
 `00-earlier-practice/`; those files are not uploaded yet, only the README
 labelling their limitations.
-Lesson 4 lives in `02-lif-neb/01-vacancy-endpoints/`; the Lesson 5 NEB
-folder `02-lif-neb/02-neb/` exists as a placeholder and will be filled
-when that lesson is done. A band-structure lesson
+Lesson 4 lives in `02-lif-neb/01-vacancy-endpoints/` and Lesson 5 in
+`02-lif-neb/02-neb/`. A band-structure lesson
 for MgO is planned after the LiF lessons; Lesson 3 covers DOS/PDOS and why
 the PBE gap (4.48 eV) underestimates experiment (~7.8 eV).
 
@@ -59,7 +58,7 @@ Python scripts in the lessons need only `numpy`, `matplotlib` and `ase`
 
 - Quantum ESPRESSO v.7.5 (`pw.x`, `dos.x`, `projwfc.x`, `neb.x`)
 - SSSP pseudopotentials (Efficiency set; PBE for Lessons 1–3, PBEsol
-  for Lesson 4;
+  for Lessons 4–5;
   https://www.materialscloud.org/discover/sssp) — check the SSSP page for
   the recommended cutoffs for your elements before you run.
 - Experimental MgO reference values used for comparison (not calculated

@@ -1,0 +1,640 @@
+
+     Program NEB v.7.6 starts on 20Dec2026 at 13:44:58 
+
+     This program is part of the open-source Quantum ESPRESSO suite
+     for quantum simulation of materials; please cite
+         "P. Giannozzi et al., J. Phys.:Condens. Matter 21 395502 (2009);
+         "P. Giannozzi et al., J. Phys.:Condens. Matter 29 465901 (2017);
+         "P. Giannozzi et al., J. Chem. Phys. 152 154105 (2020);
+          URL http://www.quantum-espresso.org", 
+     in publications or presentations arising from this work. More details at
+     http://www.quantum-espresso.org/quote
+
+     Parallel version (MPI & OpenMP), running on       8 processor cores
+     Number of MPI processes:                 8
+     Threads/MPI process:                     1
+
+     MPI processes distributed on     1 nodes
+     29016 MiB available memory on the printing compute node when the environment starts
+
+
+     Parsing file: LiF_neb.in
+     Reading input from pw_1.in
+     Reading input from pw_2.in
+
+     WARNING: atom    2 moved more than 1/2 alat from image  1 to image  2
+     You can set minimum_image to true to avoid jumps in the path
+
+     initial path length           =  5.3731 bohr
+     initial inter-image distance  =  0.8955 bohr
+
+     string_method                 =    neb
+     restart_mode                  =    from_scratch
+     opt_scheme                    =    broyden
+     num_of_images                 =    7
+     nstep_path                    =    100
+     CI_scheme                     =    auto
+     first_last_opt                =    F
+     use_freezing                  =    F
+     ds                            =    1.0000 a.u.
+     k_max                         =    0.1000 a.u.
+     k_min                         =    0.1000 a.u.
+     suggested k_max               =    0.6169 a.u.
+     suggested k_min               =    0.6169 a.u.
+     path_thr                      =    0.0500 eV / A
+
+     ------------------------------ iteration   1 ------------------------------
+
+     tcpu =      0.2    self-consistency for image   1
+     Message from routine setup:
+     using ibrav=0 with symmetry is DISCOURAGED, use correct ibrav instead
+     tcpu =     10.6    self-consistency for image   2
+     Message from routine setup:
+     using ibrav=0 with symmetry is DISCOURAGED, use correct ibrav instead
+     tcpu =     30.1    self-consistency for image   3
+     Message from routine setup:
+     using ibrav=0 with symmetry is DISCOURAGED, use correct ibrav instead
+     tcpu =     49.9    self-consistency for image   4
+     Message from routine setup:
+     using ibrav=0 with symmetry is DISCOURAGED, use correct ibrav instead
+     tcpu =     68.2    self-consistency for image   5
+     Message from routine setup:
+     using ibrav=0 with symmetry is DISCOURAGED, use correct ibrav instead
+     tcpu =     88.1    self-consistency for image   6
+     Message from routine setup:
+     using ibrav=0 with symmetry is DISCOURAGED, use correct ibrav instead
+     tcpu =    107.6    self-consistency for image   7
+     Message from routine setup:
+     using ibrav=0 with symmetry is DISCOURAGED, use correct ibrav instead
+
+     activation energy (->) =   1.701170 eV
+     activation energy (<-) =   1.701173 eV
+
+     image        energy (eV)        error (eV/A)        frozen
+
+         1      -6672.3851065            0.000578            T
+         2      -6672.1293632            0.659554            F
+         3      -6671.3000739            2.508751            F
+         4      -6670.6839361            3.061087            F
+         5      -6671.3000785            2.508879            F
+         6      -6672.1293684            0.659582            F
+         7      -6672.3851089            0.000352            T
+
+     climbing image =  4
+
+     path length          =  5.373 bohr
+     inter-image distance =  0.896 bohr
+
+     ------------------------------ iteration   2 ------------------------------
+
+     tcpu =    118.4    self-consistency for image   2
+     Message from routine setup:
+     using ibrav=0 with symmetry is DISCOURAGED, use correct ibrav instead
+     tcpu =    128.7    self-consistency for image   3
+     Message from routine setup:
+     using ibrav=0 with symmetry is DISCOURAGED, use correct ibrav instead
+     tcpu =    143.4    self-consistency for image   4
+     Message from routine setup:
+     using ibrav=0 with symmetry is DISCOURAGED, use correct ibrav instead
+     tcpu =    157.9    self-consistency for image   5
+     Message from routine setup:
+     using ibrav=0 with symmetry is DISCOURAGED, use correct ibrav instead
+     tcpu =    172.5    self-consistency for image   6
+     Message from routine setup:
+     using ibrav=0 with symmetry is DISCOURAGED, use correct ibrav instead
+
+     activation energy (->) =   1.361885 eV
+     activation energy (<-) =   1.361888 eV
+
+     image        energy (eV)        error (eV/A)        frozen
+
+         1      -6672.3851065            0.000578            T
+         2      -6672.1410568            0.627899            F
+         3      -6671.4513669            1.958214            F
+         4      -6671.0232213            2.134832            F
+         5      -6671.4513792            1.958116            F
+         6      -6672.1410620            0.628006            F
+         7      -6672.3851089            0.000352            T
+
+     climbing image =  4
+
+     path length          =  5.381 bohr
+     inter-image distance =  0.897 bohr
+
+     ------------------------------ iteration   3 ------------------------------
+
+     tcpu =    182.7    self-consistency for image   2
+     Message from routine setup:
+     using ibrav=0 with symmetry is DISCOURAGED, use correct ibrav instead
+     tcpu =    197.4    self-consistency for image   3
+     Message from routine setup:
+     using ibrav=0 with symmetry is DISCOURAGED, use correct ibrav instead
+     tcpu =    215.7    self-consistency for image   4
+     Message from routine setup:
+     using ibrav=0 with symmetry is DISCOURAGED, use correct ibrav instead
+     tcpu =    237.7    self-consistency for image   5
+     Message from routine setup:
+     using ibrav=0 with symmetry is DISCOURAGED, use correct ibrav instead
+     tcpu =    256.0    self-consistency for image   6
+     Message from routine setup:
+     using ibrav=0 with symmetry is DISCOURAGED, use correct ibrav instead
+
+     activation energy (->) =   0.915503 eV
+     activation energy (<-) =   0.915505 eV
+
+     image        energy (eV)        error (eV/A)        frozen
+
+         1      -6672.3851065            0.000578            T
+         2      -6672.1801208            0.462332            F
+         3      -6671.7306394            0.450005            F
+         4      -6671.4696038            0.312867            F
+         5      -6671.7306359            0.450000            F
+         6      -6672.1801285            0.462293            F
+         7      -6672.3851089            0.000352            T
+
+     climbing image =  4
+
+     path length          =  5.488 bohr
+     inter-image distance =  0.915 bohr
+
+     ------------------------------ iteration   4 ------------------------------
+
+     tcpu =    270.6    self-consistency for image   2
+     Message from routine setup:
+     using ibrav=0 with symmetry is DISCOURAGED, use correct ibrav instead
+     tcpu =    282.2    self-consistency for image   3
+     Message from routine setup:
+     using ibrav=0 with symmetry is DISCOURAGED, use correct ibrav instead
+     tcpu =    297.8    self-consistency for image   4
+     Message from routine setup:
+     using ibrav=0 with symmetry is DISCOURAGED, use correct ibrav instead
+     tcpu =    312.3    self-consistency for image   5
+     Message from routine setup:
+     using ibrav=0 with symmetry is DISCOURAGED, use correct ibrav instead
+     tcpu =    327.9    self-consistency for image   6
+     Message from routine setup:
+     using ibrav=0 with symmetry is DISCOURAGED, use correct ibrav instead
+
+     activation energy (->) =   0.886562 eV
+     activation energy (<-) =   0.886564 eV
+
+     image        energy (eV)        error (eV/A)        frozen
+
+         1      -6672.3851065            0.000578            T
+         2      -6672.1944059            0.367526            F
+         3      -6671.7662729            0.303802            F
+         4      -6671.4985446            0.303561            F
+         5      -6671.7662719            0.303789            F
+         6      -6672.1944120            0.367479            F
+         7      -6672.3851089            0.000352            T
+
+     climbing image =  4
+
+     path length          =  5.534 bohr
+     inter-image distance =  0.922 bohr
+
+     ------------------------------ iteration   5 ------------------------------
+
+     tcpu =    339.6    self-consistency for image   2
+     Message from routine setup:
+     using ibrav=0 with symmetry is DISCOURAGED, use correct ibrav instead
+     tcpu =    349.3    self-consistency for image   3
+     Message from routine setup:
+     using ibrav=0 with symmetry is DISCOURAGED, use correct ibrav instead
+     tcpu =    362.5    self-consistency for image   4
+     Message from routine setup:
+     using ibrav=0 with symmetry is DISCOURAGED, use correct ibrav instead
+     tcpu =    375.1    self-consistency for image   5
+     Message from routine setup:
+     using ibrav=0 with symmetry is DISCOURAGED, use correct ibrav instead
+     tcpu =    388.3    self-consistency for image   6
+     Message from routine setup:
+     using ibrav=0 with symmetry is DISCOURAGED, use correct ibrav instead
+
+     activation energy (->) =   0.861293 eV
+     activation energy (<-) =   0.861296 eV
+
+     image        energy (eV)        error (eV/A)        frozen
+
+         1      -6672.3851065            0.000578            T
+         2      -6672.2034883            0.289921            F
+         3      -6671.7851124            0.297068            F
+         4      -6671.5238131            0.286755            F
+         5      -6671.7851124            0.297058            F
+         6      -6672.2034934            0.289954            F
+         7      -6672.3851089            0.000352            T
+
+     climbing image =  4
+
+     path length          =  5.549 bohr
+     inter-image distance =  0.925 bohr
+
+     ------------------------------ iteration   6 ------------------------------
+
+     tcpu =    398.0    self-consistency for image   2
+     Message from routine setup:
+     using ibrav=0 with symmetry is DISCOURAGED, use correct ibrav instead
+     tcpu =    410.6    self-consistency for image   3
+     Message from routine setup:
+     using ibrav=0 with symmetry is DISCOURAGED, use correct ibrav instead
+     tcpu =    424.4    self-consistency for image   4
+     Message from routine setup:
+     using ibrav=0 with symmetry is DISCOURAGED, use correct ibrav instead
+     tcpu =    441.8    self-consistency for image   5
+     Message from routine setup:
+     using ibrav=0 with symmetry is DISCOURAGED, use correct ibrav instead
+     tcpu =    455.5    self-consistency for image   6
+     Message from routine setup:
+     using ibrav=0 with symmetry is DISCOURAGED, use correct ibrav instead
+
+     activation energy (->) =   0.814933 eV
+     activation energy (<-) =   0.814936 eV
+
+     image        energy (eV)        error (eV/A)        frozen
+
+         1      -6672.3851065            0.000578            T
+         2      -6672.2151782            0.189809            F
+         3      -6671.8147572            0.266574            F
+         4      -6671.5701733            0.252132            F
+         5      -6671.8147561            0.266517            F
+         6      -6672.2151824            0.189748            F
+         7      -6672.3851089            0.000352            T
+
+     climbing image =  4
+
+     path length          =  5.565 bohr
+     inter-image distance =  0.927 bohr
+
+     ------------------------------ iteration   7 ------------------------------
+
+     tcpu =    467.8    self-consistency for image   2
+     Message from routine setup:
+     using ibrav=0 with symmetry is DISCOURAGED, use correct ibrav instead
+     tcpu =    484.9    self-consistency for image   3
+     Message from routine setup:
+     using ibrav=0 with symmetry is DISCOURAGED, use correct ibrav instead
+     tcpu =    502.1    self-consistency for image   4
+     Message from routine setup:
+     using ibrav=0 with symmetry is DISCOURAGED, use correct ibrav instead
+     tcpu =    522.9    self-consistency for image   5
+     Message from routine setup:
+     using ibrav=0 with symmetry is DISCOURAGED, use correct ibrav instead
+     tcpu =    540.3    self-consistency for image   6
+     Message from routine setup:
+     using ibrav=0 with symmetry is DISCOURAGED, use correct ibrav instead
+
+     activation energy (->) =   0.726172 eV
+     activation energy (<-) =   0.726174 eV
+
+     image        energy (eV)        error (eV/A)        frozen
+
+         1      -6672.3851065            0.000578            T
+         2      -6672.2337787            0.152958            F
+         3      -6671.8801287            0.184895            F
+         4      -6671.6589349            0.156461            F
+         5      -6671.8801182            0.185007            F
+         6      -6672.2337784            0.151828            F
+         7      -6672.3851089            0.000352            T
+
+     climbing image =  4
+
+     path length          =  5.655 bohr
+     inter-image distance =  0.942 bohr
+
+     ------------------------------ iteration   8 ------------------------------
+
+     tcpu =    556.8    self-consistency for image   2
+     Message from routine setup:
+     using ibrav=0 with symmetry is DISCOURAGED, use correct ibrav instead
+     tcpu =    573.0    self-consistency for image   3
+     Message from routine setup:
+     using ibrav=0 with symmetry is DISCOURAGED, use correct ibrav instead
+     tcpu =    590.7    self-consistency for image   4
+     Message from routine setup:
+     using ibrav=0 with symmetry is DISCOURAGED, use correct ibrav instead
+     tcpu =    609.5    self-consistency for image   5
+     Message from routine setup:
+     using ibrav=0 with symmetry is DISCOURAGED, use correct ibrav instead
+     tcpu =    627.3    self-consistency for image   6
+     Message from routine setup:
+     using ibrav=0 with symmetry is DISCOURAGED, use correct ibrav instead
+
+     activation energy (->) =   0.694263 eV
+     activation energy (<-) =   0.694265 eV
+
+     image        energy (eV)        error (eV/A)        frozen
+
+         1      -6672.3851065            0.000578            T
+         2      -6672.2353497            0.277514            F
+         3      -6671.9181874            0.107012            F
+         4      -6671.6908438            0.352026            F
+         5      -6671.9181814            0.106991            F
+         6      -6672.2353824            0.277051            F
+         7      -6672.3851089            0.000352            T
+
+     climbing image =  4
+
+     path length          =  5.840 bohr
+     inter-image distance =  0.973 bohr
+
+     ------------------------------ iteration   9 ------------------------------
+
+     tcpu =    643.6    self-consistency for image   2
+     Message from routine setup:
+     using ibrav=0 with symmetry is DISCOURAGED, use correct ibrav instead
+     tcpu =    654.6    self-consistency for image   3
+     Message from routine setup:
+     using ibrav=0 with symmetry is DISCOURAGED, use correct ibrav instead
+     tcpu =    665.3    self-consistency for image   4
+     Message from routine setup:
+     using ibrav=0 with symmetry is DISCOURAGED, use correct ibrav instead
+     tcpu =    675.9    self-consistency for image   5
+     Message from routine setup:
+     using ibrav=0 with symmetry is DISCOURAGED, use correct ibrav instead
+     tcpu =    686.6    self-consistency for image   6
+     Message from routine setup:
+     using ibrav=0 with symmetry is DISCOURAGED, use correct ibrav instead
+
+     activation energy (->) =   0.688638 eV
+     activation energy (<-) =   0.688641 eV
+
+     image        energy (eV)        error (eV/A)        frozen
+
+         1      -6672.3851065            0.000578            T
+         2      -6672.2385285            0.249325            F
+         3      -6671.9201657            0.101484            F
+         4      -6671.6964681            0.297462            F
+         5      -6671.9201608            0.101481            F
+         6      -6672.2385553            0.248858            F
+         7      -6672.3851089            0.000352            T
+
+     climbing image =  4
+
+     path length          =  5.850 bohr
+     inter-image distance =  0.975 bohr
+
+     ------------------------------ iteration  10 ------------------------------
+
+     tcpu =    697.6    self-consistency for image   2
+     Message from routine setup:
+     using ibrav=0 with symmetry is DISCOURAGED, use correct ibrav instead
+     tcpu =    710.4    self-consistency for image   3
+     Message from routine setup:
+     using ibrav=0 with symmetry is DISCOURAGED, use correct ibrav instead
+     tcpu =    722.4    self-consistency for image   4
+     Message from routine setup:
+     using ibrav=0 with symmetry is DISCOURAGED, use correct ibrav instead
+     tcpu =    734.4    self-consistency for image   5
+     Message from routine setup:
+     using ibrav=0 with symmetry is DISCOURAGED, use correct ibrav instead
+     tcpu =    746.4    self-consistency for image   6
+     Message from routine setup:
+     using ibrav=0 with symmetry is DISCOURAGED, use correct ibrav instead
+
+     activation energy (->) =   0.680155 eV
+     activation energy (<-) =   0.680157 eV
+
+     image        energy (eV)        error (eV/A)        frozen
+
+         1      -6672.3851065            0.000578            T
+         2      -6672.2446819            0.175328            F
+         3      -6671.9224333            0.090119            F
+         4      -6671.7049517            0.186390            F
+         5      -6671.9224294            0.090118            F
+         6      -6672.2446945            0.175039            F
+         7      -6672.3851089            0.000352            T
+
+     climbing image =  4
+
+     path length          =  5.856 bohr
+     inter-image distance =  0.976 bohr
+
+     ------------------------------ iteration  11 ------------------------------
+
+     tcpu =    759.2    self-consistency for image   2
+     Message from routine setup:
+     using ibrav=0 with symmetry is DISCOURAGED, use correct ibrav instead
+     tcpu =    775.9    self-consistency for image   3
+     Message from routine setup:
+     using ibrav=0 with symmetry is DISCOURAGED, use correct ibrav instead
+     tcpu =    790.3    self-consistency for image   4
+     Message from routine setup:
+     using ibrav=0 with symmetry is DISCOURAGED, use correct ibrav instead
+     tcpu =    806.4    self-consistency for image   5
+     Message from routine setup:
+     using ibrav=0 with symmetry is DISCOURAGED, use correct ibrav instead
+     tcpu =    821.2    self-consistency for image   6
+     Message from routine setup:
+     using ibrav=0 with symmetry is DISCOURAGED, use correct ibrav instead
+
+     activation energy (->) =   0.672576 eV
+     activation energy (<-) =   0.672579 eV
+
+     image        energy (eV)        error (eV/A)        frozen
+
+         1      -6672.3851065            0.000578            T
+         2      -6672.2551943            0.050737            F
+         3      -6671.9271290            0.088708            F
+         4      -6671.7125301            0.089858            F
+         5      -6671.9271244            0.088786            F
+         6      -6672.2551861            0.050709            F
+         7      -6672.3851089            0.000352            T
+
+     climbing image =  4
+
+     path length          =  5.894 bohr
+     inter-image distance =  0.982 bohr
+
+     ------------------------------ iteration  12 ------------------------------
+
+     tcpu =    838.1    self-consistency for image   2
+     Message from routine setup:
+     using ibrav=0 with symmetry is DISCOURAGED, use correct ibrav instead
+     tcpu =    850.5    self-consistency for image   3
+     Message from routine setup:
+     using ibrav=0 with symmetry is DISCOURAGED, use correct ibrav instead
+     tcpu =    861.3    self-consistency for image   4
+     Message from routine setup:
+     using ibrav=0 with symmetry is DISCOURAGED, use correct ibrav instead
+     tcpu =    871.6    self-consistency for image   5
+     Message from routine setup:
+     using ibrav=0 with symmetry is DISCOURAGED, use correct ibrav instead
+     tcpu =    882.5    self-consistency for image   6
+     Message from routine setup:
+     using ibrav=0 with symmetry is DISCOURAGED, use correct ibrav instead
+
+     activation energy (->) =   0.672734 eV
+     activation energy (<-) =   0.672736 eV
+
+     image        energy (eV)        error (eV/A)        frozen
+
+         1      -6672.3851065            0.000578            T
+         2      -6672.2561575            0.056005            F
+         3      -6671.9281393            0.089839            F
+         4      -6671.7123728            0.126461            F
+         5      -6671.9281340            0.089899            F
+         6      -6672.2561489            0.055960            F
+         7      -6672.3851089            0.000352            T
+
+     climbing image =  4
+
+     path length          =  5.908 bohr
+     inter-image distance =  0.985 bohr
+
+     ------------------------------ iteration  13 ------------------------------
+
+     tcpu =    894.9    self-consistency for image   2
+     Message from routine setup:
+     using ibrav=0 with symmetry is DISCOURAGED, use correct ibrav instead
+     tcpu =    905.7    self-consistency for image   3
+     Message from routine setup:
+     using ibrav=0 with symmetry is DISCOURAGED, use correct ibrav instead
+     tcpu =    914.7    self-consistency for image   4
+     Message from routine setup:
+     using ibrav=0 with symmetry is DISCOURAGED, use correct ibrav instead
+     tcpu =    925.4    self-consistency for image   5
+     Message from routine setup:
+     using ibrav=0 with symmetry is DISCOURAGED, use correct ibrav instead
+     tcpu =    934.5    self-consistency for image   6
+     Message from routine setup:
+     using ibrav=0 with symmetry is DISCOURAGED, use correct ibrav instead
+
+     activation energy (->) =   0.671708 eV
+     activation energy (<-) =   0.671710 eV
+
+     image        energy (eV)        error (eV/A)        frozen
+
+         1      -6672.3851065            0.000578            T
+         2      -6672.2564945            0.060895            F
+         3      -6671.9287264            0.076878            F
+         4      -6671.7133990            0.109483            F
+         5      -6671.9287208            0.076935            F
+         6      -6672.2564863            0.060842            F
+         7      -6672.3851089            0.000352            T
+
+     climbing image =  4
+
+     path length          =  5.914 bohr
+     inter-image distance =  0.986 bohr
+
+     ------------------------------ iteration  14 ------------------------------
+
+     tcpu =    945.2    self-consistency for image   2
+     Message from routine setup:
+     using ibrav=0 with symmetry is DISCOURAGED, use correct ibrav instead
+     tcpu =    954.3    self-consistency for image   3
+     Message from routine setup:
+     using ibrav=0 with symmetry is DISCOURAGED, use correct ibrav instead
+     tcpu =    964.1    self-consistency for image   4
+     Message from routine setup:
+     using ibrav=0 with symmetry is DISCOURAGED, use correct ibrav instead
+     tcpu =    975.2    self-consistency for image   5
+     Message from routine setup:
+     using ibrav=0 with symmetry is DISCOURAGED, use correct ibrav instead
+     tcpu =    984.9    self-consistency for image   6
+     Message from routine setup:
+     using ibrav=0 with symmetry is DISCOURAGED, use correct ibrav instead
+
+     activation energy (->) =   0.670404 eV
+     activation energy (<-) =   0.670407 eV
+
+     image        energy (eV)        error (eV/A)        frozen
+
+         1      -6672.3851065            0.000578            T
+         2      -6672.2566628            0.053687            F
+         3      -6671.9290611            0.056104            F
+         4      -6671.7147021            0.070818            F
+         5      -6671.9290553            0.056138            F
+         6      -6672.2566552            0.053603            F
+         7      -6672.3851089            0.000352            T
+
+     climbing image =  4
+
+     path length          =  5.915 bohr
+     inter-image distance =  0.986 bohr
+
+     ------------------------------ iteration  15 ------------------------------
+
+     tcpu =    994.1    self-consistency for image   2
+     Message from routine setup:
+     using ibrav=0 with symmetry is DISCOURAGED, use correct ibrav instead
+     tcpu =   1003.0    self-consistency for image   3
+     Message from routine setup:
+     using ibrav=0 with symmetry is DISCOURAGED, use correct ibrav instead
+     tcpu =   1012.8    self-consistency for image   4
+     Message from routine setup:
+     using ibrav=0 with symmetry is DISCOURAGED, use correct ibrav instead
+     tcpu =   1023.8    self-consistency for image   5
+     Message from routine setup:
+     using ibrav=0 with symmetry is DISCOURAGED, use correct ibrav instead
+     tcpu =   1033.7    self-consistency for image   6
+     Message from routine setup:
+     using ibrav=0 with symmetry is DISCOURAGED, use correct ibrav instead
+
+     activation energy (->) =   0.669470 eV
+     activation energy (<-) =   0.669472 eV
+
+     image        energy (eV)        error (eV/A)        frozen
+
+         1      -6672.3851065            0.000578            T
+         2      -6672.2568999            0.044814            F
+         3      -6671.9294392            0.043903            F
+         4      -6671.7156367            0.059914            F
+         5      -6671.9294330            0.043906            F
+         6      -6672.2568929            0.044774            F
+         7      -6672.3851089            0.000352            T
+
+     climbing image =  4
+
+     path length          =  5.919 bohr
+     inter-image distance =  0.986 bohr
+
+     ------------------------------ iteration  16 ------------------------------
+
+     tcpu =   1042.5    self-consistency for image   2
+     Message from routine setup:
+     using ibrav=0 with symmetry is DISCOURAGED, use correct ibrav instead
+     tcpu =   1051.6    self-consistency for image   3
+     Message from routine setup:
+     using ibrav=0 with symmetry is DISCOURAGED, use correct ibrav instead
+     tcpu =   1061.6    self-consistency for image   4
+     Message from routine setup:
+     using ibrav=0 with symmetry is DISCOURAGED, use correct ibrav instead
+     tcpu =   1072.9    self-consistency for image   5
+     Message from routine setup:
+     using ibrav=0 with symmetry is DISCOURAGED, use correct ibrav instead
+     tcpu =   1082.8    self-consistency for image   6
+     Message from routine setup:
+     using ibrav=0 with symmetry is DISCOURAGED, use correct ibrav instead
+
+     activation energy (->) =   0.668614 eV
+     activation energy (<-) =   0.668617 eV
+
+     image        energy (eV)        error (eV/A)        frozen
+
+         1      -6672.3851065            0.000578            T
+         2      -6672.2572821            0.030168            F
+         3      -6671.9299753            0.041666            F
+         4      -6671.7164922            0.048125            F
+         5      -6671.9299684            0.041661            F
+         6      -6672.2572763            0.030202            F
+         7      -6672.3851089            0.000352            T
+
+     climbing image =  4
+
+     path length          =  5.926 bohr
+     inter-image distance =  0.988 bohr
+
+     ---------------------------------------------------------------------------
+
+
+     neb: convergence achieved in  16 iterations
+
+     NEB          :  16m51.28s CPU  18m11.87s WALL
+
+
+   This run was terminated on:  14: 3:10  20Dec2026            
+
+=------------------------------------------------------------------------------=
+   JOB DONE.
+=------------------------------------------------------------------------------=

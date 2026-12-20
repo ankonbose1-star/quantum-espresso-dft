@@ -142,6 +142,12 @@ distances from atom 0 with `get_distances(..., mic=True)` — six F at
 neighbour shells). Endpoint 2 = vacancy at the neighbouring site, Li
 back at site 0: the picture after that Li hops into the vacancy.
 
+The CIF files these scripts generate are collected in `structures/`
+(`LiF_relaxed_final.cif`, `LiF_supercell16.cif`, `LiF_vacancy.cif`,
+`LiF_vacancy2.cif`) so you can open them in VESTA and see each stage —
+relaxed primitive cell, 16-atom supercell, and the two 15-atom vacancy
+endpoints — without running anything first.
+
 ## 6. Relaxing the endpoints: the charged vacancy
 
 First attempt removed a neutral Li atom. It crashed:

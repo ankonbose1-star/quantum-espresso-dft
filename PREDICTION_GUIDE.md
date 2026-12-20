@@ -132,8 +132,7 @@ Experimental MgO gap ≈ 7.8 eV. The PBE Kohn–Sham gap will be:
 <details>
 <summary>Answer and mechanism</summary>
 
-**C** — and this is the example where the original prediction in this
-repository was "similar", and wrong. The Kohn–Sham eigenvalue gap is not
+**C.** The Kohn–Sham eigenvalue gap is not
 the fundamental (quasiparticle) gap: even exact DFT misses the derivative
 discontinuity Δxc, and PBE's self-interaction error pushes occupied
 states up and unoccupied states down. Lesson 3 obtained 4.48 eV, about

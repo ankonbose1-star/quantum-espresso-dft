@@ -212,10 +212,16 @@ Results:
 | --- | ---: | ---: |
 | Final energy (Ry) | −490.37830130 | −490.37830135 |
 | Final total force (Ry/Bohr) | 0.000005 | 0.000022 |
-| BFGS steps | 6 | 7 |
+| BFGS steps (SCF cycles) | 6 (8) | 7 (10) |
 | Wall time (AWS, 8 cores, QE v.7.6) | 39s | 48s |
 
 Energy difference: 0.00000005 Ry = **0.0007 meV** — numerical noise.
+
+Footnote: endpoint 2's output prints `history already reset at
+previous step: stopping` before its final SCF — force noise
+(SCF correction ~1e-4 Ry/Bohr at conv_thr = 1.0d-7) in the flat
+minimum. It is not a failure: gradient error 8.9e-6 Ry/Bohr is
+below forc_conv_thr, and the energy matches endpoint 1.
 The symmetry check passes: both endpoints are the same physical
 structure with the vacancy at equivalent sites, built correctly.
 
@@ -278,7 +284,7 @@ ion used to do.
    `JOB DONE` anyway. **JOB DONE does not mean converged** — check
    `bfgs converged` and the final force. The real fix was gentler
    mixing (`mixing_beta = 0.2`, `mixing_mode = 'local-TF'`), back on
-   Davidson: 8 minutes, converged.
+   Davidson: 8 minutes (on the laptop), converged.
 9. **Swapped prefixes**: the endpoint-2 prefix was typed into endpoint
    1's file and vice versa. Caught by reading both files side by side;
    `grep prefix LiF_vacancy.in LiF_vacancy2.in` is the one-line check.

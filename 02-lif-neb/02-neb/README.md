@@ -102,8 +102,11 @@ Note `-inp`, not pw.x's `-in`, and `neb.x` does not read stdin.
 The output prints `WARNING: atom 2 moved more than 1/2 alat from
 image 1 to image 2`. Here alat = 5.666157 Å, so alat/2 = 2.833079 Å,
 and the hopping Li moves exactly that (A/√2) between endpoints —
-coordinate rounding puts it a hair over the threshold. Harmless
-here; the warning exists to catch atoms jumping across the cell.
+coordinate rounding puts it a hair over the threshold. (`neb.x`
+checks FIRST_IMAGE against LAST_IMAGE, temporarily held in slot 2
+before interpolating, which is why it says "image 1 to image 2".)
+Harmless here; the warning exists to catch atoms jumping across
+the cell.
 
 This run was done on a cloud VM (AWS, 8 cores, Quantum ESPRESSO
 v.7.6) because the author's laptop (4 cores, QE v.7.5) needed

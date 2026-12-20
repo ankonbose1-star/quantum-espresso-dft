@@ -157,8 +157,7 @@ P = −12 kbar. In `vc-relax`, the lattice will:
 <details>
 <summary>Answer and mechanism</summary>
 
-**C** — and the original prediction in this repository was "slightly
-bigger", and wrong. The mechanism is the same slope as Example 3:
+**C**. The mechanism is the same slope as Example 3:
 P = −dE/dV. Negative pressure means dE/dV > 0, so shrinking the volume
 lowers the energy, and the cell contracts until P = 0. Lesson 4 obtained
 A = 4.007 Å, −0.58% below experiment. The lesson is not "PBE expands,
@@ -180,10 +179,9 @@ cell fixed, and relax. The six F⁻ neighbours around the empty site move:
 <details>
 <summary>Answer and mechanism</summary>
 
-**C** — and again the original prediction here was inward (by about
-0.03 Å), and wrong: the six F⁻ moved **outward by 0.075 Å**, from
-2.003 Å to 2.078 Å from the vacancy site. The error was asking what
-the removed ion used to do. Ask instead **what forces remain after
+**C** — the six F⁻ moved **outward by 0.075 Å**, from
+2.003 Å to 2.078 Å from the vacancy site. Do not ask what
+the removed ion used to do; ask instead **what forces remain after
 removal**. Each F⁻ sits between the vacancy on one side and a Li⁺ on
 the other. Before removal, the two Li⁺ pulled in opposite directions
 and balanced. After removal, the remaining Li⁺ pulls the F⁻ outward
@@ -204,9 +202,7 @@ The migration barrier is closest to:
 <details>
 <summary>Answer and mechanism</summary>
 
-**B** — the original prediction here was A ("less than 0.1 eV"), and
-wrong by about 7×; the mentor estimate was 0.5–1.0 eV. The result
-was **0.713 eV**. Halfway through the hop the Li⁺ must squeeze
+**B** — the result was **0.713 eV**. Halfway through the hop the Li⁺ must squeeze
 between two F⁻ ions in a small, strongly ionic lattice — that
 bottleneck, not the size of the hopping ion, sets the barrier
 scale. 0.1 eV would mean near-liquid mobility at room temperature.

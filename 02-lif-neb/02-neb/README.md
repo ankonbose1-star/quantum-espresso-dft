@@ -34,7 +34,7 @@ The barrier is the saddle energy minus the endpoint energy.
 
 Recorded before the input was written:
 
-- **Author's prediction: barrier less than 0.1 eV.** Wrong by ~7×.
+- **My prediction: barrier less than 0.1 eV.** Wrong by ~7×.
 - **Mentor estimate: 0.5–1.0 eV**, because the hopping Li⁺ squeezes
   between two F⁻ in a strongly ionic, small-lattice crystal; 0.1 eV
   would mean near-liquid mobility. Confirmed.
@@ -89,7 +89,7 @@ END
 
 The input is published exactly as run, including the AWS
 `pseudo_dir = '/home/ubuntu/pseudo/SSSP_PBEsol_Efficiency'` — change
-it to your own path (on the author's laptop it is
+it to your own path (on my laptop it is
 `/home/ankon/pseudo/SSSP_PBEsol_Efficiency`).
 
 ## 4. Run it
@@ -109,7 +109,7 @@ Harmless here; the warning exists to catch atoms jumping across
 the cell.
 
 This run was done on a cloud VM (AWS, 8 cores, Quantum ESPRESSO
-v.7.6) because the author's laptop (4 cores, QE v.7.5) needed
+v.7.6) because my laptop (4 cores, QE v.7.5) needed
 ~85 s per image SCF against ~15 s on the VM. Wall time on AWS:
 **15m 7s**. On the laptop, 5 moving images × 17 iterations at
 ~85 s per SCF is roughly 2 hours. Raw files are in `outputs/`
@@ -236,10 +236,10 @@ not just read from a table:
   animation.
 
 **Honest disclaimer:** the HTML and Python animation code was
-generated with AI assistance (Gemini), and the author is still
-learning Python and HTML — this code is not presented as the
-author's own work, and parts of it are not yet fully understood.
-What is the author's own is the calculation behind it: the
+generated with AI assistance (Gemini), and I am still learning
+Python and HTML — I do not present this code as my own work, and
+parts of it I do not yet fully understand. What is my own is the
+calculation behind it: the
 coordinates embedded in both files are taken directly from the
 actual NEB output (`outputs/LiF_neb.axsf`, verified identical),
 and the barrier they visualise is the 0.713 eV result of §5. The

@@ -224,6 +224,28 @@ image-count convergence are the obvious next tests (§7).
    ν = 10¹³ s⁻¹, and say in one sentence why LiF is a poor Li-ion
    conductor despite containing lithium.
 
+## 8. Animation visualiser
+
+Two extra files animate the seven NEB images so the hop can be seen,
+not just read from a table:
+
+- `lif_neb.html` — open it in a browser; it shows the hopping Li⁺
+  moving between the two vacancy sites, image by image, with the
+  saddle image (4 of 7) in the middle.
+- `scripts/animate_lif.py` — a matplotlib version of the same
+  animation.
+
+**Honest disclaimer:** the HTML and Python animation code was
+generated with AI assistance (Gemini), and the author is still
+learning Python and HTML — this code is not presented as the
+author's own work, and parts of it are not yet fully understood.
+What is the author's own is the calculation behind it: the
+coordinates embedded in both files are taken directly from the
+actual NEB output (`outputs/LiF_neb.axsf`, verified identical),
+and the barrier they visualise is the 0.713 eV result of §5. The
+animation is a viewing aid only; no number in this lesson comes
+from it.
+
 ## Quick steps
 
 - [ ] Endpoints relaxed and energies equal (Lesson 4).

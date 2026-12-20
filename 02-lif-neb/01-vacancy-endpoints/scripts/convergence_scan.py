@@ -47,10 +47,13 @@ SCANS = {
 # Verdicts from the README, written into the CSV so the table is readable
 # without the lesson text. "converged" = passes the <1 meV/atom
 # two-successive-steps rule; "chosen" = production value used afterwards.
+# k-points are the exception: 6x6x6 is converged, but the vc-relax kept
+# 8x8x8 for stress margin, so k6 is not labelled "chosen".
 VERDICTS = {
     "LiF_60": "converged - chosen",
     "LiF_r480": "converged - chosen (dual 8x)",
-    "LiF_k6": "converged - chosen",
+    "LiF_k6": "converged - vc-relax used 8x8x8 for stress margin",
+    "LiF_k8": "used in vc-relax (stress margin)",
 }
 
 

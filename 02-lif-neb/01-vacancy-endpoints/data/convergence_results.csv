@@ -9,6 +9,6 @@ ecutrho,LiF_r360,60,360,8,-63.16021832,,-11.53,
 ecutrho,LiF_r480,60,480,8,-63.16022044,-0.014,-11.52,converged - chosen (dual 8x)
 ecutrho,LiF_r640,60,640,8,-63.16022025,0.001,-11.52,
 kpoints,LiF_k4,60,640,4,-63.16008540,,-12.29,
-kpoints,LiF_k6,60,640,6,-63.16021884,-0.908,-12.65,converged - chosen
-kpoints,LiF_k8,60,640,8,-63.16022025,-0.010,-11.52,
+kpoints,LiF_k6,60,640,6,-63.16021884,-0.908,-12.65,converged - vc-relax used 8x8x8 for stress margin
+kpoints,LiF_k8,60,640,8,-63.16022025,-0.010,-11.52,used in vc-relax (stress margin)
 kpoints,LiF_k10,60,640,10,-63.16022028,-0.000,-12.46,

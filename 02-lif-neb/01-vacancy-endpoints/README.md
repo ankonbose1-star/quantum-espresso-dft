@@ -94,7 +94,8 @@ the real-space cell halves the reciprocal vectors, so a 3×3×3 grid
 on the supercell matches the converged 6×6×6 on the primitive cell,
 and 4×4×4 on the supercell matches 8×8×8 — a safety margin.)
 
-**Production settings: ecutwfc = 60 Ry, ecutrho = 480 Ry.**
+**Production settings: ecutwfc = 60 Ry, ecutrho = 480 Ry** (k-grid:
+6×6×6 converged; the vc-relax below kept 8×8×8 for stress margin).
 
 ## 4. vc-relax: the PBEsol lattice
 
@@ -281,7 +282,8 @@ ion used to do.
 ## Quick steps
 
 - [ ] Convergence scan from `LiF.in` (template + script), one variable
-      at a time; production 60/480 Ry, 6×6×6 primitive.
+      at a time; production 60/480 Ry, 6×6×6 converged (vc-relax kept
+      8×8×8 for stress margin).
 - [ ] vc-relax from A = 4.03 Å → A = 4.007 Å; check pressure sign first.
 - [ ] `make_supercell.py`: read last frame (`index=-1`), verify counts,
       repeat 2×2×2, save 16-atom CIF, delete Li index 0.

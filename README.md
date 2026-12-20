@@ -26,8 +26,8 @@ Start with Lesson 1 and work in order. Every lesson follows the same pattern:
 | [1](01-mgo-bulk/01-convergence/README.md) | MgO bulk | Plane-wave cutoff and k-point convergence (production: ecutwfc 90 Ry, ecutrho 540 Ry, 8×8×8) | Complete (18 Dec 2026) |
 | [2](01-mgo-bulk/02-vc-relax/README.md) | MgO bulk | `vc-relax` and comparing the lattice parameter with experiment (PBE: 4.249 Å vs 4.212 Å) | Complete (18 Dec 2026) |
 | [3](01-mgo-bulk/03-dos-pdos/README.md) | MgO bulk | DOS and PDOS: reading which orbitals form the bands (PBE gap 4.48 eV vs experiment ~7.8 eV) | Complete (18 Dec 2026) |
-| [4](02-lif-neb/01-vacancy-endpoints/README.md) | LiF supercell | PBEsol convergence and lattice (4.007 Å vs 4.03 Å), charged Li⁺ vacancy, relaxing both endpoints (energies equal within 0.003 meV) | Complete (20 Dec 2026) |
-| [5](02-lif-neb/02-neb/README.md) | LiF supercell | Climbing-image NEB migration barrier between the Lesson 4 endpoints (0.669 eV) | Complete (20 Dec 2026) |
+| [4](02-lif-neb/01-vacancy-endpoints/README.md) | LiF supercell | PBEsol convergence and lattice (4.007 Å vs 4.03 Å), charged Li⁺ vacancy, relaxing both endpoints (energies equal within 0.001 meV) | Complete (20 Dec 2026) |
+| [5](02-lif-neb/02-neb/README.md) | LiF supercell | Climbing-image NEB migration barrier between the Lesson 4 endpoints (0.713 eV) | Complete (20 Dec 2026) |
 
 Earlier practice work (SnTe convergence, MoS2 adsorption) is described under
 `00-earlier-practice/`; those files are not uploaded yet, only the README
@@ -56,7 +56,8 @@ Python scripts in the lessons need only `numpy`, `matplotlib` and `ase`
 
 ## Tools
 
-- Quantum ESPRESSO v.7.5 (`pw.x`, `dos.x`, `projwfc.x`, `neb.x`)
+- Quantum ESPRESSO v.7.5 (`pw.x`, `dos.x`, `projwfc.x`); Lesson 4
+  endpoint reruns and Lesson 5 `neb.x` ran with v.7.6 on AWS
 - SSSP pseudopotentials (Efficiency set; PBE for Lessons 1–3, PBEsol
   for Lessons 4–5;
   https://www.materialscloud.org/discover/sssp) — check the SSSP page for

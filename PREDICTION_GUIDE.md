@@ -9,7 +9,7 @@ teaches more than a right answer copied from an output file.
 
 This guide turns that habit into a method. Each example below gives you
 **options first**. Choose one, write your reason in one sentence, and only
-then open the answer. The examples are real: they come from Lessons 1–4
+then open the answer. The examples are real: they come from Lessons 1–5
 (MgO bulk, then LiF vacancy endpoints) in this repository, including the
 predictions that were wrong.
 
@@ -170,7 +170,7 @@ said −12 kbar → contract. Read the sign first, then predict.
 
 ### Example 7 — Which way do the neighbours of a vacancy move?
 
-Remove one Li⁺ from LiF (a charged vacancy, `tot_charge = 1`), keep the
+Remove one Li⁺ from LiF (a charged vacancy, `tot_charge = -1`), keep the
 cell fixed, and relax. The six F⁻ neighbours around the empty site move:
 
 - A. Inward, pulled toward the vacancy by its high charge density.
@@ -181,8 +181,8 @@ cell fixed, and relax. The six F⁻ neighbours around the empty site move:
 <summary>Answer and mechanism</summary>
 
 **C** — and again the original prediction here was inward (by about
-0.03 Å), and wrong: the six F⁻ moved **outward by 0.070 Å**, from
-2.003 Å to 2.073 Å from the vacancy site. The error was asking what
+0.03 Å), and wrong: the six F⁻ moved **outward by 0.075 Å**, from
+2.003 Å to 2.078 Å from the vacancy site. The error was asking what
 the removed ion used to do. Ask instead **what forces remain after
 removal**. Each F⁻ sits between the vacancy on one side and a Li⁺ on
 the other. Before removal, the two Li⁺ pulled in opposite directions
@@ -190,6 +190,27 @@ and balanced. After removal, the remaining Li⁺ pulls the F⁻ outward
 unopposed, and the other five F⁻ neighbours repel it as well. Both
 remaining effects point outward. Balance-of-forces reasoning — list
 what is still there, not what is gone — is the reusable tool.
+</details>
+
+### Example 8 — How expensive is one Li hop?
+
+A Li⁺ hops into a neighbouring vacancy in LiF (Lesson 5, CI-NEB).
+The migration barrier is closest to:
+
+- A. Less than 0.1 eV — lithium is small and mobile.
+- B. 0.5–1.0 eV.
+- C. More than 2 eV.
+
+<details>
+<summary>Answer and mechanism</summary>
+
+**B** — the original prediction here was A ("less than 0.1 eV"), and
+wrong by about 7×; the mentor estimate was 0.5–1.0 eV. The result
+was **0.713 eV**. Halfway through the hop the Li⁺ must squeeze
+between two F⁻ ions in a small, strongly ionic lattice — that
+bottleneck, not the size of the hopping ion, sets the barrier
+scale. 0.1 eV would mean near-liquid mobility at room temperature.
+Barrier scale follows lattice tightness and ionicity.
 </details>
 
 ## Keep your own logbook

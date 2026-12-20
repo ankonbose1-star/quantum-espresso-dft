@@ -2,7 +2,7 @@
    etot_conv_thr = 1.0d-6
    forc_conv_thr = 1.0d-5
    outdir = './LiF/'
-   pseudo_dir = '/home/ankon/pseudo/SSSP_PBEsol_Efficiency'
+   pseudo_dir = '/home/ubuntu/pseudo/SSSP_PBEsol_Efficiency'
    prefix = 'LiF_vacancy'
    tprnfor = true
    tstress = true
@@ -16,7 +16,7 @@
    ecutwfc = 60
    ecutrho = 480
    occupations = 'fixed'
-   tot_charge = 1
+   tot_charge = -1
 /
 &ELECTRONS
    conv_thr = 1.0d-7

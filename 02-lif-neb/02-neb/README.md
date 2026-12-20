@@ -9,7 +9,7 @@ the vacancy. That barrier is the quantity that decides how easily
 lithium moves through a material, which is the core question behind
 solid electrolytes for batteries.
 
-**Result: barrier = 0.669 eV.**
+**Result: barrier = 0.713 eV.**
 
 ![Barrier profile](figures/barrier_profile.svg)
 
@@ -17,7 +17,8 @@ solid electrolytes for batteries.
 
 Same cell as Lesson 4, nothing new to build: 2×2×2 repeat of the
 primitive LiF cell at the PBEsol lattice (A = 4.007 Å), 15 atoms
-(Li7F8), one Li⁺ vacancy, `tot_charge = 1`. The hop is between two
+(Li7F8), one Li⁺ vacancy, `tot_charge = -1` (see Lesson 4 §6 for
+why the sign is negative, and the mistake we first made). The hop is between two
 neighbouring Li sites 2.833 Å apart (A/√2). Halfway, the hopping Li⁺
 must squeeze between two F⁻ ions — that bottleneck is where the
 barrier comes from.
@@ -76,12 +77,15 @@ END
 - `num_of_images = 7`: 7 images total — 2 frozen endpoints + 5 moving.
 - `CI_scheme = "auto"`: the highest image climbs to the saddle point.
 - `path_thr = 0.05`: path converged when residual force < 0.05 eV/Å.
-- `ds`: spring step between images.
+- `ds`: optimization step length (a.u.) used to advance the path
+  optimizer — not the spring constant. The springs between images
+  are controlled by `k_max` / `k_min` (defaults here).
 - Engine part: identical settings to the Lesson 4 endpoints
-  (60/480 Ry, 4×4×4 k-grid, `tot_charge = 1`, `mixing_beta = 0.2`,
-  `mixing_mode = 'local-TF'`), with `calculation = 'scf'` — NEB moves
-  the atoms, each image only needs an SCF. One change from the
-  endpoints was forced on us: **smearing** (see §6).
+  (60/480 Ry, 4×4×4 k-grid, `tot_charge = -1`, `mixing_beta = 0.2`,
+  `mixing_mode = 'local-TF'`, `occupations = 'fixed'`), with
+  `calculation = 'scf'` — NEB moves the atoms, each image only needs
+  an SCF. `electron_maxstep = 300` was also set (a leftover safety
+  margin from the failed runs in §6; it is not reached).
 
 The input is published exactly as run, including the AWS
 `pseudo_dir = '/home/ubuntu/pseudo/SSSP_PBEsol_Efficiency'` — change
@@ -95,14 +99,21 @@ mpirun -np 8 neb.x -inp LiF_neb.in > LiF_neb.out
 ```
 
 Note `-inp`, not pw.x's `-in`, and `neb.x` does not read stdin.
+The output prints `WARNING: atom 2 moved more than 1/2 alat from
+image 1 to image 2`. Here alat = 5.666157 Å, so alat/2 = 2.833079 Å,
+and the hopping Li moves exactly that (A/√2) between endpoints —
+coordinate rounding puts it a hair over the threshold. Harmless
+here; the warning exists to catch atoms jumping across the cell.
 
 This run was done on a cloud VM (AWS, 8 cores, Quantum ESPRESSO
 v.7.6) because the author's laptop (4 cores, QE v.7.5) needed
 ~85 s per image SCF against ~15 s on the VM. Wall time on AWS:
-**18m 12s**. On the laptop the same run would take roughly 3–4
-hours. Raw files are in `outputs/` (`LiF_neb.out`, `.path`, `.int`,
-`.crd`, `.axsf`, `.xyz`, plus the per-image inputs `pw_1.in` /
-`pw_2.in` that neb.x generates); the final profile data is
+**15m 7s**. On the laptop, 5 moving images × 17 iterations at
+~85 s per SCF is roughly 2 hours. Raw files are in `outputs/`
+(`LiF_neb.out`, `.path`, `.int`, `.crd`, `.axsf`, `.xyz`, plus
+`pw_1.in` / `pw_2.in`, the two endpoint inputs neb.x generates
+from FIRST_IMAGE and LAST_IMAGE — not images 1 and 2 of the band);
+the final profile data is
 `data/LiF_neb.dat`, plotted by `scripts/plot_barrier.py`.
 
 ## 5. Check the result
@@ -110,58 +121,64 @@ hours. Raw files are in `outputs/` (`LiF_neb.out`, `.path`, `.int`,
 From `outputs/LiF_neb.out`, final iteration:
 
 ```text
-     activation energy (->) =   0.668614 eV
-     activation energy (<-) =   0.668617 eV
+     activation energy (->) =   0.713037 eV
+     activation energy (<-) =   0.713038 eV
 
      image        energy (eV)        error (eV/A)        frozen
 
-         1      -6672.3851065            0.000578            T
-         2      -6672.2572821            0.030168            F
-         3      -6671.9299753            0.041666            F
-         4      -6671.7164922            0.048125            F
-         5      -6671.9299684            0.041661            F
-         6      -6672.2572763            0.030202            F
-         7      -6672.3851089            0.000352            T
+         1      -6671.9366810            0.000325            T
+         2      -6671.8177796            0.033411            F
+         3      -6671.4815531            0.022714            F
+         4      -6671.2236439            0.016954            F
+         5      -6671.4815520            0.022714            F
+         6      -6671.8177799            0.033410            F
+         7      -6671.9366817            0.001981            T
 
      climbing image =  4
 
-     neb: convergence achieved in  16 iterations
+     neb: convergence achieved in  17 iterations
 ```
 
 Checks that must pass, and do:
 
 - **Converged, not just finished:** `neb: convergence achieved in
-  16 iterations`, every image error < `path_thr` = 0.05 eV/Å.
+  17 iterations`, every image error < `path_thr` = 0.05 eV/Å.
   (Lesson 4's rule applies here too: JOB DONE does not mean
   converged.)
-- **Endpoint symmetry:** images 1 and 7 differ by 0.0000024 eV —
+- **Endpoint symmetry:** images 1 and 7 differ by 0.0000007 eV —
   the two endpoints really are the same site, as Lesson 4 proved.
 - **Profile symmetry:** images 2/6 and 3/5 match pairwise; the
   saddle sits exactly midway (image 4, reaction coordinate 0.5).
-- **Barrier:** 0.668614 eV forward, 0.668617 eV backward →
-  **0.669 eV**.
+- **Barrier:** 0.713037 eV forward, 0.713038 eV backward →
+  **0.713 eV**. Image 1 also matches Lesson 4 endpoint 1
+  (−490.37830130 Ry × 13.605693 = −6671.9367 eV), as it must with
+  identical settings — the check whose failure exposed the
+  `tot_charge` sign error (see §6).
 
 What this number is and is not: it is the PBEsol migration barrier
-for one Li⁺ vacancy hop in a 16-atom cell at 12.5% vacancy
-concentration, with a charged periodic cell and no finite-size
+for one Li⁺ vacancy hop in a 16-atom cell — one vacancy per 8 Li
+sites, 12.5% of the Li sublattice — with a charged periodic cell
+and no finite-size
 correction. It is a learning-grade number, honestly labelled — not
 yet a publishable transport coefficient. Supercell-size and
 image-count convergence are the obvious next tests (§7).
 
 ## 6. Common mistakes (all actually made)
 
-1. **Fixed occupations killed every intermediate image.** The
-   endpoints converged fine with `occupations = 'fixed'`, so the
-   first NEB used it too. Image 1 converged; image 2's SCF accuracy
-   oscillated at 0.01–0.05 Ry and never came down — on both the
-   laptop and the VM, at `mixing_beta` 0.2, 0.1 and 0.05. Lowering
-   beta only made the failure slower. Diagnosis: halfway through
-   the hop the Li⁺ sits close to F⁻, the band gap nearly closes,
-   and fixed occupations suffer charge sloshing. Fix: Gaussian
-   smearing (`occupations = 'smearing'`, `smearing = 'gaussian'`,
-   `degauss = 0.01`). The same image-2 structure then converged in
-   16 SCF iterations, and the full NEB ran clean. **An insulator at
-   the endpoints is not guaranteed an insulator at the saddle.**
+1. **Wrong `tot_charge` sign (the big one).** The first version of
+   Lessons 4–5 ran `tot_charge = 1`: a Li⁺ vacancy plus two holes
+   in the F 2p band (Lesson 4 §6). The endpoints converged, but
+   intermediate NEB images charge-sloshed — SCF accuracy oscillated
+   at 0.01–0.05 Ry at `mixing_beta` 0.2, 0.1 and 0.05, on laptop
+   and VM — and Gaussian smearing (`degauss = 0.01`) was used to
+   force convergence, giving a barrier of 0.669 eV for the wrong
+   system. An external audit caught it by cross-checking energies:
+   smearing had shifted the frozen endpoints by 0.142 eV, impossible
+   for a closed-shell insulator. With `tot_charge = -1` (78
+   electrons, 39 filled bands) `occupations = 'fixed'` converges
+   cleanly at every image, no smearing needed, and the barrier is
+   0.713 eV. **When SCF sloshes in a defect cell, check the
+   electron count and charge sign before reaching for smearing.**
 2. **Atom-order trap in LAST_IMAGE.** Endpoint 1 row 1 is F, row 2
    is the hopping Li; endpoint 2 as relaxed has them swapped
    (row 1 Li at the origin, row 2 F). NEB interpolates row by row,
@@ -193,13 +210,14 @@ image-count convergence are the obvious next tests (§7).
 
 1. Rerun with 5 images instead of 7. Predict first: does the
    barrier move by more or less than 0.01 eV? Then check.
-2. Rerun with `degauss = 0.005` and `0.02`. How much does the
-   barrier depend on the smearing width that saved the SCF?
+2. Rerun with `tot_charge = 1` and smearing, as we first did.
+   Which checks in §5 fail, and by how much? That is how the
+   sign error was caught.
 3. The saddle image (4) has the Li⁺ midway between sites. Measure
    its distance to the two nearest F⁻ from `outputs/LiF_neb.xyz`
    and compare with the endpoint Li–F distance (2.003 Å). That
    squeeze is the barrier, in one number.
-4. Estimate a hop rate at 300 K from ν·exp(−0.669 eV / kT) with
+4. Estimate a hop rate at 300 K from ν·exp(−0.713 eV / kT) with
    ν = 10¹³ s⁻¹, and say in one sentence why LiF is a poor Li-ion
    conductor despite containing lithium.
 
@@ -211,8 +229,9 @@ image-count convergence are the obvious next tests (§7).
       endpoint settings, FIRST/LAST_IMAGE final coordinates.
 - [ ] Swap LAST_IMAGE rows if atom order differs between endpoints;
       diff the rows to prove it.
-- [ ] If intermediate-image SCF sloshes, add Gaussian smearing
-      (`degauss = 0.01`) — do not just lower `mixing_beta`.
+- [ ] Count electrons and the `tot_charge` sign before running;
+      if intermediate-image SCF sloshes, suspect the charge state
+      before smearing or lowering `mixing_beta`.
 - [ ] Run `neb.x -inp`; watch `grep 'activation energy'`.
 - [ ] Verify `convergence achieved`, all errors < `path_thr`,
       endpoint/profile symmetry; only then quote the barrier.

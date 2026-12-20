@@ -168,10 +168,27 @@ Error in routine electrons (1): charge is wrong: smearing is needed
 
 Count the electrons: 7 Li × 3 + 8 F × 7 = **77, odd**.
 `occupations = 'fixed'` fills bands with exactly 2 electrons; 77
-cannot fill whole bands. The physical defect is a **Li⁺ vacancy**: the
-ion leaves without its electron, the cell carries charge +1, and
-76 electrons fill clean bands. So both endpoint inputs set
-`tot_charge = 1`. Honest scope note: a periodically repeated charged
+cannot fill whole bands. The physical defect is a **Li⁺ vacancy**, and
+getting its charge right is the lesson. The perfect 16-atom cell has
+80 valence electrons (8 Li⁺ with 2 each + 8 F⁻ with 8 each). Removing
+one Li⁺ removes **2 electrons** — its 2s electron stays behind on
+F⁻ — leaving 78 electrons against 77 units of nuclear valence
+charge. In QE, `tot_charge = ΣZ_val − N_elec = 77 − 78 = -1`, and
+78 electrons fill 39 closed-shell bands. So both endpoint inputs set
+`tot_charge = -1`.
+
+**Correction (20 Dec 2026, external audit):** the first version of
+this lesson set `tot_charge = 1` — the sign was wrong (mentor error).
+That ran 76 electrons: a Li⁺ vacancy **plus two holes in the F 2p
+band**, not the physical vacancy. It still converged and the
+endpoints still matched, which is why it survived until an audit
+cross-checked the electron count and noticed the Lesson 5 smearing
+shift. The endpoints were rerun with `tot_charge = -1` (on AWS,
+QE v.7.6, 8 cores; inputs published as run, so `pseudo_dir` points
+to `/home/ubuntu/...` — change it to your own path) and every number
+below is from the corrected outputs. With the correct charge the
+cell is a true wide-gap insulator and `occupations = 'fixed'`
+converges cleanly in under a minute per endpoint. Honest scope note: a periodically repeated charged
 cell needs finite-size corrections for quantitative defect formation
 energies; that is beyond this lesson, whose goal is endpoint geometry
 and the Lesson 5 barrier, where both endpoints (and images) carry the
@@ -181,7 +198,7 @@ Endpoint settings (`LiF_vacancy.in`, `LiF_vacancy2.in` — `diff` shows
 they differ only in `prefix` and atomic positions):
 `calculation = 'relax'` (cell fixed at the relaxed lattice; vc-relaxing
 a vacancy cell would shrink the cell around the defect), 60/480 Ry,
-4×4×4 k-grid, `tot_charge = 1`, `forc_conv_thr = 1.0d-5`,
+4×4×4 k-grid, `tot_charge = -1`, `forc_conv_thr = 1.0d-5`,
 `etot_conv_thr = 1.0d-6`. SCF needed gentler mixing than bulk:
 `conv_thr = 1.0d-7`, `mixing_beta = 0.2`, `mixing_mode = 'local-TF'`
 (see mistakes). ASE's empty `&CELL`/`&FCP`/`&RISM` namelists were
@@ -193,12 +210,12 @@ Results:
 
 | | Endpoint 1 | Endpoint 2 |
 | --- | ---: | ---: |
-| Final energy (Ry) | −490.40080329 | −490.40080354 |
-| Final total force (Ry/Bohr) | 0.000005 | 0.000007 |
-| BFGS steps | 9 | 7 |
-| Wall time (laptop, 4 cores) | 8m 14s | 8m 0s |
+| Final energy (Ry) | −490.37830130 | −490.37830135 |
+| Final total force (Ry/Bohr) | 0.000005 | 0.000022 |
+| BFGS steps | 6 | 7 |
+| Wall time (AWS, 8 cores, QE v.7.6) | 39s | 48s |
 
-Energy difference: 0.00000025 Ry = **0.003 meV** — numerical noise.
+Energy difference: 0.00000005 Ry = **0.0007 meV** — numerical noise.
 The symmetry check passes: both endpoints are the same physical
 structure with the vacancy at equivalent sites, built correctly.
 
@@ -209,12 +226,12 @@ structure with the vacancy at equivalent sites, built correctly.
 > Rows 3–15 match one-to-one. `neb.x` interpolates row by row, so
 > feeding the final coordinates straight in would pair an F with a Li.
 > When building `LAST_IMAGE`, swap lines 1 and 2 of endpoint 2 so
-> row 1 maps F → F (only the 0.070 Å relaxation) and row 2 maps
+> row 1 maps F → F (only the 0.075 Å relaxation) and row 2 maps
 > Li → Li (the 2.833 Å hop into the vacancy).
 
 **The F neighbours moved outward, not inward.** In endpoint 1 the six F
-around the vacancy sit 2.073 Å from the empty site, up from 2.003 Å
-(+0.070 Å); every other atom is unmoved. Prediction 3 (inward,
+around the vacancy sit 2.078 Å from the empty site, up from 2.003 Å
+(+0.075 Å); every other atom is unmoved. Prediction 3 (inward,
 0.03 Å) was wrong in direction and size. Mechanism, as balance of
 forces: each neighbouring F⁻ sits between the vacancy on one side and
 a Li⁺ on the other. Before removal, both Li⁺ attract it and the pulls
@@ -247,8 +264,12 @@ ion used to do.
 6. **Python pasted into zsh** (twice): `zsh: parse error`,
    `zsh: number expected`. If it has `=` and brackets and no `$`, it is
    Python — write the file first, run `python3 file.py` second.
-7. **Neutral vacancy crash** (§6): odd electron count. Count valence
-   electrons before running any defect cell.
+7. **Neutral vacancy crash, then the wrong charge sign** (§6): odd
+   electron count first; then `tot_charge = 1` instead of `-1`,
+   which simulated a vacancy plus two F 2p holes and caused the
+   SCF charge-sloshing blamed on other things in Lesson 5. Count
+   valence electrons *and* the sign of `ΣZ_val − N_elec` before
+   running any defect cell.
 8. **Davidson crash, then a "successful" non-converged run.** With
    bulk mixing settings the charged cell hit
    `Error in routine cdiaghg: S matrix not positive definite`.
@@ -288,8 +309,8 @@ ion used to do.
 - [ ] `make_supercell.py`: read last frame (`index=-1`), verify counts,
       repeat 2×2×2, save 16-atom CIF, delete Li index 0.
 - [ ] `make_endpoint2.py`: same, delete neighbouring Li index 2.
-- [ ] Edit both drafts: relax, 60/480, 4×4×4, `tot_charge = 1`,
+- [ ] Edit both drafts: relax, 60/480, 4×4×4, `tot_charge = -1`,
       gentle mixing; delete unexplained namelists; check prefixes.
 - [ ] Run both endpoints; verify `bfgs converged`, final forces, and
-      equal energies (here: within 0.003 meV).
+      equal energies (here: within 0.001 meV).
 - [ ] Measure the F-neighbour displacement from the final coordinates.

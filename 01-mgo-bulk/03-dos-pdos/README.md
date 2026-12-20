@@ -69,7 +69,7 @@ python3 scripts/plot_dos.py
 ```
 
 Note dos.x/projwfc.x read the namelist from standard input (`<`), unlike
-pw.x's `-in`. Runtimes on the author's laptop (i7-8565U): scf 12.14 s,
+pw.x's `-in`. Runtimes on my laptop (i7-8565U): scf 12.14 s,
 nscf 72.46 s (145 irreducible k-points (MgO is a direct-gap insulator at Γ and the
 16×16×16 grid is Γ-centred, so the mesh contains the band extrema; a
 shifted grid or an indirect-gap material can miss them in an nscf mesh)), dos.x 65.57 s, projwfc.x 5.40 s.

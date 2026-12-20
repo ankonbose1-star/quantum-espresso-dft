@@ -52,7 +52,7 @@ physics) was deleted rather than kept unexplained.
 time mpirun -np 4 pw.x -nk 4 -in MgO_vr.in > MgO_vr.out
 ```
 
-Runtime on the author's laptop (i7-8565U, 4 MPI processes): 27.75 s wall,
+Runtime on my laptop (i7-8565U, 4 MPI processes): 27.75 s wall,
 3 BFGS moves (4 optimisation SCF evaluations: P = 42.47 → 7.75 →
 −0.23 → −0.07 kbar, the last with energy error 1.8×10⁻⁸ Ry) plus a
 final SCF at the relaxed structure (P = 0.00 kbar) — 5 SCF runs total. Raw output:

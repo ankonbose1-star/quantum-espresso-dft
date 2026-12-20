@@ -9,8 +9,9 @@ teaches more than a right answer copied from an output file.
 
 This guide turns that habit into a method. Each example below gives you
 **options first**. Choose one, write your reason in one sentence, and only
-then open the answer. The examples are real: they come from Lessons 1–3
-(MgO bulk) in this repository, including the predictions that were wrong.
+then open the answer. The examples are real: they come from Lessons 1–4
+(MgO bulk, then LiF vacancy endpoints) in this repository, including the
+predictions that were wrong.
 
 ## The five steps
 
@@ -140,6 +141,55 @@ states up and unoccupied states down. Lesson 3 obtained 4.48 eV, about
 O 2s deep band, Mg 3s/3p conduction bottom. Trust PBE for density,
 energy, structure, and orbital character; never quote its gap as the
 material's gap.
+</details>
+
+### Example 6 — The same pressure sign, opposite answer
+
+Example 3 was MgO with PBE: P = +42 kbar at the experimental lattice,
+and the cell expanded to A = 4.249 Å. Now LiF with PBEsol (Lesson 4):
+at the experimental lattice A = 4.03 Å, the converged pressure is
+P = −12 kbar. In `vc-relax`, the lattice will:
+
+- A. Expand, because DFT functionals always overestimate lattice parameters.
+- B. Stay at 4.03 Å, because PBEsol is exact for solids.
+- C. Contract, because negative pressure means the energy falls as volume shrinks.
+
+<details>
+<summary>Answer and mechanism</summary>
+
+**C** — and the original prediction in this repository was "slightly
+bigger", and wrong. The mechanism is the same slope as Example 3:
+P = −dE/dV. Negative pressure means dE/dV > 0, so shrinking the volume
+lowers the energy, and the cell contracts until P = 0. Lesson 4 obtained
+A = 4.007 Å, −0.58% below experiment. The lesson is not "PBE expands,
+PBEsol contracts" as a slogan; it is that **the sign of the converged
+pressure at the experimental lattice already tells you the direction**
+before you run `vc-relax`. MgO/PBE said +42 kbar → expand; LiF/PBEsol
+said −12 kbar → contract. Read the sign first, then predict.
+</details>
+
+### Example 7 — Which way do the neighbours of a vacancy move?
+
+Remove one Li⁺ from LiF (a charged vacancy, `tot_charge = 1`), keep the
+cell fixed, and relax. The six F⁻ neighbours around the empty site move:
+
+- A. Inward, pulled toward the vacancy by its high charge density.
+- B. Nowhere; without the Li⁺ there is no force on them.
+- C. Outward, away from the vacancy.
+
+<details>
+<summary>Answer and mechanism</summary>
+
+**C** — and again the original prediction here was inward (by about
+0.03 Å), and wrong: the six F⁻ moved **outward by 0.070 Å**, from
+2.003 Å to 2.073 Å from the vacancy site. The error was asking what
+the removed ion used to do. Ask instead **what forces remain after
+removal**. Each F⁻ sits between the vacancy on one side and a Li⁺ on
+the other. Before removal, the two Li⁺ pulled in opposite directions
+and balanced. After removal, the remaining Li⁺ pulls the F⁻ outward
+unopposed, and the other five F⁻ neighbours repel it as well. Both
+remaining effects point outward. Balance-of-forces reasoning — list
+what is still there, not what is gone — is the reusable tool.
 </details>
 
 ## Keep your own logbook

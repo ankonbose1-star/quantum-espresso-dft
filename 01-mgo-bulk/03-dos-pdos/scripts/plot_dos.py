@@ -1,9 +1,7 @@
 #!/usr/bin/env python3
 """Plot MgO total DOS and orbital-projected DOS from dos.x / projwfc.x data.
 
-Energy zero is set at the valence-band maximum (# VBM is hardcoded from this lesson's nscf output (MgO_nscf.out).
-# If you change A, pseudopotentials, or settings, update it from your run.
-VBM = 5.3706 eV in the
+Energy zero is set at the valence-band maximum (VBM = 5.3706 eV in the
 raw eigenvalues), NOT at the EFermi = 9.304 eV written in the dos.x file
 header: for an insulator the Fermi level inside the gap is not physical.
 

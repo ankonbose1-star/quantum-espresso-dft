@@ -33,7 +33,8 @@ Earlier practice work (SnTe convergence, MoS2 adsorption) is described under
 `00-earlier-practice/`; those files are not uploaded yet, only the README
 labelling their limitations.
 Lesson 4 lives in `02-lif-neb/01-vacancy-endpoints/`; the Lesson 5 NEB
-folder will be added there when that lesson is done. A band-structure lesson
+folder `02-lif-neb/02-neb/` exists as a placeholder and will be filled
+when that lesson is done. A band-structure lesson
 for MgO is planned after the LiF lessons; Lesson 3 covers DOS/PDOS and why
 the PBE gap (4.48 eV) underestimates experiment (~7.8 eV).
 
@@ -42,7 +43,8 @@ capitalisation (`MgO_scf.in`, `MgO_DOS.in`) — renaming them afterwards would
 break the link between an input, its output, and the lesson text. On Linux,
 file names are case-sensitive; that is one of the mistakes Lesson 3 records.
 
-Python scripts in the lessons need only `numpy` and `matplotlib`:
+Python scripts in the lessons need only `numpy`, `matplotlib` and `ase`
+(Lesson 4 structure scripts):
 `pip install -r requirements.txt`.
 
 ## Ground rules I follow here
@@ -56,12 +58,14 @@ Python scripts in the lessons need only `numpy` and `matplotlib`:
 ## Tools
 
 - Quantum ESPRESSO v.7.5 (`pw.x`, `dos.x`, `projwfc.x`, `neb.x`)
-- SSSP pseudopotentials (Efficiency set, PBE;
+- SSSP pseudopotentials (Efficiency set; PBE for Lessons 1–3, PBEsol
+  for Lesson 4;
   https://www.materialscloud.org/discover/sssp) — check the SSSP page for
   the recommended cutoffs for your elements before you run.
 - Experimental MgO reference values used for comparison (not calculated
   here): lattice parameter A = 4.212 Å (room temperature), bulk modulus
-  B ≈ 160 GPa, band gap ≈ 7.8 eV.
+  B ≈ 160 GPa, band gap ≈ 7.8 eV. Experimental LiF lattice parameter
+  A ≈ 4.03 Å (room temperature), used in Lesson 4.
 
 ## About me
 

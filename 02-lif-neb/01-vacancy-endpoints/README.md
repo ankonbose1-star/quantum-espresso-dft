@@ -89,9 +89,10 @@ cutoff, larger density dual.
 **k-points** (60/640 Ry): 4×4×4 → −63.16008540,
 6×6×6 → −63.16021884, 8×8×8 → −63.16022025, 10×10×10 → −63.16022028.
 Steps: −0.91, −0.010, ~0 meV/atom. **6×6×6 is converged** for the
-primitive cell. (The 15-atom supercell below uses 4×4×4: the supercell
-is twice the primitive cell in each direction, so the equivalent
-density is ~3×3×3, and 4×4×4 keeps a margin.)
+primitive cell. (The 15-atom supercell below uses 4×4×4: doubling
+the real-space cell halves the reciprocal vectors, so a 3×3×3 grid
+on the supercell matches the converged 6×6×6 on the primitive cell,
+and 4×4×4 on the supercell matches 8×8×8 — a safety margin.)
 
 **Production settings: ecutwfc = 60 Ry, ecutrho = 480 Ry.**
 
@@ -101,8 +102,11 @@ density is ~3×3×3, and 4×4×4 keeps a margin.)
 60/480 Ry, 8×8×8 (kept denser than the converged 6×6×6 for stress
 safety; it costs seconds), `press_conv_thr = 0.5` kbar.
 
-Result (`outputs/LiF_vr.out`, 3 BFGS steps, 7.1 s wall): final volume
-108.5069 a.u.³, so A = (4V)^⅓ = **4.007 Å**, final pressure
+Result (`outputs/LiF_vr.out`, 3 BFGS moves — 4 optimisation SCF
+evaluations, pressures −12.20 → −7.83 → −1.33 → +0.03 kbar — plus a
+final SCF at +0.01 kbar, 5 SCF runs total, 7.1 s wall): final volume
+108.5069 a.u.³ = 16.07907 Å³, so A = (4V)^⅓ with V in Å³ gives
+**4.007 Å**, final pressure
 +0.01 kbar, final energy −63.16029989 Ry. That is −0.023 Å (−0.58%)
 versus experimental 4.03 Å: PBEsol overbinds LiF slightly, opposite
 sign to PBE on MgO (+0.88%). Prediction 2 ("slightly bigger") was
@@ -141,6 +145,10 @@ distances from atom 0 with `get_distances(..., mic=True)` — six F at
 2.003 Å, six Li at 2.833 Å, one Li at 4.007 Å, exactly the rocksalt
 neighbour shells). Endpoint 2 = vacancy at the neighbouring site, Li
 back at site 0: the picture after that Li hops into the vacancy.
+
+Both scripts read `LiF_vr.out` from, and write CIFs/inputs to, the
+current directory — run them alongside `LiF_vr.out` (here it lives in
+`outputs/`, so copy it next to the scripts or adjust the path).
 
 The CIF files these scripts generate are collected in `structures/`
 (`LiF_relaxed_final.cif`, `LiF_supercell16.cif`, `LiF_vacancy.cif`,
@@ -185,13 +193,23 @@ Results:
 | | Endpoint 1 | Endpoint 2 |
 | --- | ---: | ---: |
 | Final energy (Ry) | −490.40080329 | −490.40080354 |
-| Final total force | 0.000005 | 0.000007 |
+| Final total force (Ry/Bohr) | 0.000005 | 0.000007 |
 | BFGS steps | 9 | 7 |
 | Wall time (laptop, 4 cores) | 8m 14s | 8m 0s |
 
 Energy difference: 0.00000025 Ry = **0.003 meV** — numerical noise.
 The symmetry check passes: both endpoints are the same physical
 structure with the vacancy at equivalent sites, built correctly.
+
+> **Warning for Lesson 5 (atom order):** rows 1–2 of the two endpoint
+> inputs are swapped. In `LiF_vacancy.in` row 1 is F (−2.0033, 2.0033,
+> 2.0033) and row 2 is Li (−2.0033, 2.0033, 0.0000); in
+> `LiF_vacancy2.in` row 1 is Li (0, 0, 0) and row 2 is that same F.
+> Rows 3–15 match one-to-one. `neb.x` interpolates row by row, so
+> feeding the final coordinates straight in would pair an F with a Li.
+> When building `LAST_IMAGE`, swap lines 1 and 2 of endpoint 2 so
+> row 1 maps F → F (only the 0.070 Å relaxation) and row 2 maps
+> Li → Li (the 2.833 Å hop into the vacancy).
 
 **The F neighbours moved outward, not inward.** In endpoint 1 the six F
 around the vacancy sit 2.073 Å from the empty site, up from 2.003 Å

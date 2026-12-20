@@ -113,9 +113,11 @@ MgO (an insulator), k-grid 4×4×4 → 12×12×12 at fixed cutoff. The energy:
 the energy usually falls — but k-point convergence is *not* variational:
 changing the grid changes the sampled points and their weights, so small
 non-monotonic wiggles near convergence are allowed. MgO has smooth bands,
-so convergence was fast and clean (steps −6.16, −0.19, −0.008 meV/atom).
-Lesson 1 still chose 8×8×8 although 6×6×6 passed the energy criterion —
-a safety margin for the stress in Lesson 2.
+so convergence was fast and clean (steps −6.16, −0.19, −0.008,
+−0.0005 meV/atom). 6×6×6 was already within 0.20 meV/atom of the
+densest 12×12×12 grid, but 8×8×8 was the first grid passing the
+two-successive-steps rule, so Lesson 1 chose it — also a safety
+margin for the stress in Lesson 2.
 </details>
 
 ### Example 5 — The PBE band gap

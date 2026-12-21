@@ -3,39 +3,47 @@ name: Gemini PR Audit
 on:
   pull_request:
     types: [opened, synchronize, reopened]
-  issue_comment:
-    types: [created]
 
 permissions:
   contents: read
   pull-requests: write
-  issues: write
 
 concurrency:
-  group: gemini-audit-${{ github.event.pull_request.number || github.event.issue.number }}
+  group: gemini-audit-${{ github.event.pull_request.number }}
   cancel-in-progress: true
 
 jobs:
   audit:
-    if: >-
-      github.event_name == 'pull_request' ||
-      (github.event.issue.pull_request && contains(github.event.comment.body, '@gemini-cli /review'))
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
 
-      - name: Run Gemini audit
-        uses: google-github-actions/run-gemini-cli@v0
+      - name: Install Gemini CLI
+        run: npm install -g @google/gemini-cli
+
+      - name: Run Gemini audit and post comment
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          GEMINI_CLI_TRUST_WORKSPACE: 'true'
-        with:
-          gemini_api_key: ${{ secrets.GEMINI_API_KEY }}
-          gemini_model: ${{ vars.GEMINI_MODEL }}
-          prompt: |
-            Audit this pull request following the rules in GEMINI.md in the repository root.
-            Review only the changed lines. Post your findings as a pull request review comment,
-            grouped by file with line references, and end with the verdict line from GEMINI.md.
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          git diff "origin/${BASE_REF}...HEAD" > /tmp/pr.diff
+          head -c 120000 /tmp/pr.diff > /tmp/pr-trimmed.diff
+          {
+            echo "You are Auditor 2 (Gemini), a strict read-only auditor for a public Quantum ESPRESSO learning repository."
+            echo "Follow the audit rules in GEMINI.md below, then audit the pull request diff."
+            echo "Start with the verdict line, then findings grouped by file with line references."
+            echo
+            echo "=== GEMINI.md ==="
+            cat GEMINI.md
+            echo
+            echo "=== PULL REQUEST DIFF ==="
+            cat /tmp/pr-trimmed.diff
+          } > /tmp/audit-prompt.txt
+          timeout 300 gemini -m "$GEMINI_MODEL" -p "$(cat /tmp/audit-prompt.txt)" > /tmp/audit.md
+          gh pr comment "$PR_NUMBER" --body-file /tmp/audit.md

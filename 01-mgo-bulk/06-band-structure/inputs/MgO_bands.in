@@ -1,7 +1,7 @@
 &CONTROL
   calculation = 'bands'
   prefix = 'MgO'
-  outdir = './tmp'
+  outdir = './tmp/'
   pseudo_dir = '/home/ankon/pseudo/SSSP_PBE_Efficiency'
 /
 &SYSTEM

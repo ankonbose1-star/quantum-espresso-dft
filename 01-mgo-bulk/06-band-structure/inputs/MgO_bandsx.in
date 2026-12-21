@@ -1,5 +1,5 @@
 &BANDS
   prefix = 'MgO'
-  outdir = './temp/'
+  outdir = './tmp/'
   filband = 'MgO_bands.dat'
 /

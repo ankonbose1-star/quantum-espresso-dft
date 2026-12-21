@@ -35,6 +35,7 @@ jobs:
         run: |
           git diff "origin/${BASE_REF}...HEAD" > /tmp/pr.diff
           head -c 120000 /tmp/pr.diff > /tmp/pr-trimmed.diff
+          if [ "$(wc -c < /tmp/pr.diff)" -gt 120000 ]; then echo "[NOTE: diff truncated at 120000 bytes]" >> /tmp/pr-trimmed.diff; fi
           {
             echo "You are Auditor 2 (Gemini), a strict read-only auditor for a public Quantum ESPRESSO learning repository."
             echo "Follow the audit rules in GEMINI.md below, then audit the pull request diff."
@@ -56,7 +57,7 @@ jobs:
               echo
               echo "Last error output (key redacted):"
               echo '```'
-              tail -n 40 /tmp/audit.err | python3 -c "import os,sys; print(sys.stdin.read().replace(os.environ.get('GEMINI_API_KEY',''), '[redacted]'))"
+              tail -n 40 /tmp/audit.err | python3 -c "import os,sys; k=os.environ.get('GEMINI_API_KEY',''); t=sys.stdin.read(); print(t.replace(k,'[redacted]') if k else t)"
               echo '```'
             } > /tmp/audit-failed.md
             gh pr comment "$PR_NUMBER" --body-file /tmp/audit-failed.md

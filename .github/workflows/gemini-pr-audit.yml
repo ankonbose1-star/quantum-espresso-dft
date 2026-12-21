@@ -34,8 +34,8 @@ jobs:
           GEMINI_CLI_TRUST_WORKSPACE: "true"
         run: |
           git diff "origin/${BASE_REF}...HEAD" > /tmp/pr.diff
-          head -c 120000 /tmp/pr.diff > /tmp/pr-trimmed.diff
-          if [ "$(wc -c < /tmp/pr.diff)" -gt 120000 ]; then echo "[NOTE: diff truncated at 120000 bytes]" >> /tmp/pr-trimmed.diff; fi
+          head -c 40000 /tmp/pr.diff > /tmp/pr-trimmed.diff
+          if [ "$(wc -c < /tmp/pr.diff)" -gt 40000 ]; then echo "[NOTE: diff truncated at 40000 bytes]" >> /tmp/pr-trimmed.diff; fi
           {
             echo "You are Auditor 2 (Gemini), a strict read-only auditor for a public Quantum ESPRESSO learning repository."
             echo "Follow the audit rules in GEMINI.md below, then audit the pull request diff."

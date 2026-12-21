@@ -2,147 +2,65 @@ name: Gemini PR Audit
 
 on:
   pull_request:
-    branches:
-      - main
-    types:
-      - opened
-      - synchronize
-      - reopened
-  issue_comment:
-    types:
-      - created
+    types: [opened, synchronize, reopened]
 
 permissions:
   contents: read
   pull-requests: write
 
 concurrency:
-  group: gemini-pr-review-${{ github.event.pull_request.number || github.event.issue.number }}
+  group: gemini-audit-${{ github.event.pull_request.number }}
   cancel-in-progress: true
 
 jobs:
-  review:
+  audit:
     runs-on: ubuntu-latest
-    if: >-
-      (github.event_name == 'pull_request' &&
-       github.event.pull_request.head.repo.full_name == github.repository) ||
-      (github.event_name == 'issue_comment' &&
-       github.event.issue.pull_request &&
-       contains(github.event.comment.body, '@gemini-cli /review') &&
-       (github.event.comment.author_association == 'OWNER' ||
-        github.event.comment.author_association == 'MEMBER' ||
-        github.event.comment.author_association == 'COLLABORATOR'))
+    timeout-minutes: 8
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v6
+      - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-          persist-credentials: false
 
-      - name: Collect PR info and diff
-        id: pr_info
-        shell: bash
+      - name: Install Gemini CLI
+        run: npm install -g @google/gemini-cli
+
+      - name: Run Gemini audit and post comment
         env:
-          GH_TOKEN: ${{ github.token }}
-          PR_NUMBER: ${{ github.event.pull_request.number || github.event.issue.number }}
-        run: |
-          IS_FORK=$(gh pr view "$PR_NUMBER" --repo "$GITHUB_REPOSITORY" --json isCrossRepository --jq '.isCrossRepository')
-          if [ "$IS_FORK" = "true" ]; then
-            echo "Skipping fork PR to protect repository secrets."
-            echo "skip=true" >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
-
-          BASE_REF=$(gh pr view "$PR_NUMBER" --repo "$GITHUB_REPOSITORY" --json baseRefName --jq '.baseRefName')
-          PR_TITLE=$(gh pr view "$PR_NUMBER" --repo "$GITHUB_REPOSITORY" --json title --jq '.title')
-
-          AUTH_HEADER="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
-          git -c "http.https://github.com/.extraheader=${AUTH_HEADER}" fetch --no-tags origin \
-            "+refs/heads/${BASE_REF}:refs/remotes/origin/${BASE_REF}" \
-            "+refs/pull/${PR_NUMBER}/head:refs/remotes/origin/pr-${PR_NUMBER}"
-          git checkout --detach "refs/remotes/origin/pr-${PR_NUMBER}"
-
-          SHORT_SHA=$(git rev-parse --short HEAD)
-          echo "skip=false" >> "$GITHUB_OUTPUT"
-          echo "pr_number=$PR_NUMBER" >> "$GITHUB_OUTPUT"
-          echo "short_sha=$SHORT_SHA" >> "$GITHUB_OUTPUT"
-
-          mkdir -p .audit_tmp
-          git diff --stat "origin/${BASE_REF}...HEAD" > /tmp/pr_stat.txt
-          git diff "origin/${BASE_REF}...HEAD" > /tmp/pr_diff.txt
-
-          {
-            echo "=== PULL REQUEST #${PR_NUMBER}: ${PR_TITLE} ==="
-            echo "Base branch: ${BASE_REF} | Head commit: ${SHORT_SHA}"
-            echo ""
-            echo "=== CHANGED FILES ==="
-            cat /tmp/pr_stat.txt
-            echo ""
-            echo "=== DIFF (capped at 80KB) ==="
-            head -c 80000 /tmp/pr_diff.txt
-            DIFF_SIZE=$(wc -c < /tmp/pr_diff.txt)
-            if [ "$DIFF_SIZE" -gt 80000 ]; then
-              echo ""
-              echo "[NOTE: Full diff was ${DIFF_SIZE} bytes and truncated. Use read_file on changed files as needed.]"
-            fi
-          } > .audit_tmp/pr_changes.txt
-
-      - name: Run Gemini read-only PR audit
-        id: gemini_review
-        if: steps.pr_info.outcome == 'success' && steps.pr_info.outputs.skip == 'false'
-        uses: google-github-actions/run-gemini-cli@v0
-        env:
-          GEMINI_CLI_TRUST_WORKSPACE: 'true'
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        with:
-          gemini_api_key: ${{ secrets.GEMINI_API_KEY }}
-          gemini_model: ${{ vars.GEMINI_MODEL || 'gemini-3.8-flash' }}
-          settings: |
-            {
-              "maxSessionTurns": 15,
-              "tools": {
-                "core": ["read_file", "glob", "grep_search", "list_directory"]
-              }
-            }
-          prompt: |
-            You are a strict, read-only Pull Request auditor reviewing changes prepared for the `main` branch.
-            Follow `GEMINI.md` in the repository root if it exists.
-            Read `.audit_tmp/pr_changes.txt` first using read_file, then inspect any changed files in full as needed.
-            Never ask to approve or merge the PR.
-            Your very first line MUST be exactly `VERDICT: PASS` or `VERDICT: NEEDS REVIEW`.
-            Then provide concise Markdown sections:
-            1. **Summary**: Files added, edited, deleted, or moved.
-            2. **Mistakes & Bugs**: Broken syntax, script/input errors, unintended deletions/overwrites, or inaccurate Markdown/docs.
-            3. **Security & Workflow Changes**: Exposed keys/tokens, temporary files, or edits inside `.github/workflows/`.
-            4. **Suggested Fixes**: Exact file paths and what to fix before merging.
-
-      - name: Post audit comment on Pull Request
-        if: always() && steps.pr_info.outcome == 'success' && steps.pr_info.outputs.skip == 'false'
-        shell: bash
-        env:
-          GH_TOKEN: ${{ github.token }}
-          PR_NUMBER: ${{ steps.pr_info.outputs.pr_number }}
-          SHORT_SHA: ${{ steps.pr_info.outputs.short_sha }}
-          AUDIT_SUMMARY: ${{ steps.gemini_review.outputs.summary }}
-          AUDIT_ERROR: ${{ steps.gemini_review.outputs.error }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          BASE_REF: ${{ github.base_ref }}
+          GEMINI_CLI_TRUST_WORKSPACE: "true"
         run: |
+          git diff "origin/${BASE_REF}...HEAD" > /tmp/pr.diff
+          head -c 120000 /tmp/pr.diff > /tmp/pr-trimmed.diff
           {
-            echo "## Gemini PR Audit (\`${SHORT_SHA}\`)"
-            echo ""
-            if [ -n "$AUDIT_SUMMARY" ]; then
-              printf '%s\n' "$AUDIT_SUMMARY"
-            else
-              echo "Gemini audit did not return a summary."
-              echo ""
-              echo "Error output:"
+            echo "You are Auditor 2 (Gemini), a strict read-only auditor for a public Quantum ESPRESSO learning repository."
+            echo "Follow the audit rules in GEMINI.md below, then audit the pull request diff."
+            echo "Start with the verdict line, then findings grouped by file with line references."
+            echo
+            echo "=== GEMINI.md ==="
+            cat GEMINI.md
+            echo
+            echo "=== PULL REQUEST DIFF ==="
+            cat /tmp/pr-trimmed.diff
+          } > /tmp/audit-prompt.txt
+          set +e
+          timeout 300 gemini --skip-trust -m "$GEMINI_MODEL" -p "$(cat /tmp/audit-prompt.txt)" > /tmp/audit.md 2> /tmp/audit.err
+          code=$?
+          set -e
+          if [ "$code" -ne 0 ] || [ ! -s /tmp/audit.md ]; then
+            {
+              echo "AUDIT (Gemini): failed to run (exit $code)"
+              echo
+              echo "Last error output (key redacted):"
               echo '```'
-              printf '%s\n' "$AUDIT_ERROR"
+              tail -n 40 /tmp/audit.err | python3 -c "import os,sys; print(sys.stdin.read().replace(os.environ.get('GEMINI_API_KEY',''), '[redacted]'))"
               echo '```'
-            fi
-          } > /tmp/audit_comment.md
-
-          cat /tmp/audit_comment.md >> "$GITHUB_STEP_SUMMARY"
-
-          if [ -n "$PR_NUMBER" ]; then
-            gh pr review "$PR_NUMBER" --repo "$GITHUB_REPOSITORY" --comment --body-file /tmp/audit_comment.md
+            } > /tmp/audit-failed.md
+            gh pr comment "$PR_NUMBER" --body-file /tmp/audit-failed.md
+            if [ "$code" -eq 0 ]; then code=1; fi
+            exit "$code"
           fi
+          gh pr comment "$PR_NUMBER" --body-file /tmp/audit.md

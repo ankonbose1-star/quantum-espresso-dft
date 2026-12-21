@@ -1,0 +1,67 @@
+name: Gemini PR Audit
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+concurrency:
+  group: gemini-audit-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Install Gemini CLI
+        run: npm install -g @google/gemini-cli
+
+      - name: Run Gemini audit and post comment
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          BASE_REF: ${{ github.base_ref }}
+          GEMINI_CLI_TRUST_WORKSPACE: "true"
+        run: |
+          git diff "origin/${BASE_REF}...HEAD" > /tmp/pr.diff
+          head -c 120000 /tmp/pr.diff > /tmp/pr-trimmed.diff
+          if [ "$(wc -c < /tmp/pr.diff)" -gt 120000 ]; then echo "[NOTE: diff truncated at 120000 bytes]" >> /tmp/pr-trimmed.diff; fi
+          {
+            echo "You are Auditor 2 (Gemini), a strict read-only auditor for a public Quantum ESPRESSO learning repository."
+            echo "Follow the audit rules in GEMINI.md below, then audit the pull request diff."
+            echo "Start with the verdict line, then findings grouped by file with line references."
+            echo
+            echo "=== GEMINI.md ==="
+            cat GEMINI.md
+            echo
+            echo "=== PULL REQUEST DIFF ==="
+            cat /tmp/pr-trimmed.diff
+          } > /tmp/audit-prompt.txt
+          set +e
+          timeout 300 gemini --skip-trust -m "$GEMINI_MODEL" -p "$(cat /tmp/audit-prompt.txt)" > /tmp/audit.md 2> /tmp/audit.err
+          code=$?
+          set -e
+          if [ "$code" -ne 0 ] || [ ! -s /tmp/audit.md ]; then
+            {
+              echo "AUDIT (Gemini): failed to run (exit $code)"
+              echo
+              echo "Last error output (key redacted):"
+              echo '```'
+              tail -n 40 /tmp/audit.err | python3 -c "import os,sys; k=os.environ.get('GEMINI_API_KEY',''); t=sys.stdin.read(); print(t.replace(k,'[redacted]') if k else t)"
+              echo '```'
+            } > /tmp/audit-failed.md
+            gh pr comment "$PR_NUMBER" --body-file /tmp/audit-failed.md
+            if [ "$code" -eq 0 ]; then code=1; fi
+            exit "$code"
+          fi
+          gh pr comment "$PR_NUMBER" --body-file /tmp/audit.md

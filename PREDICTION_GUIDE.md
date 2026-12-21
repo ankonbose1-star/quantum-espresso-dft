@@ -9,7 +9,7 @@ teaches more than a right answer copied from an output file.
 
 This guide turns that habit into a method. Each example below gives you
 **options first**. Choose one, write your reason in one sentence, and only
-then open the answer. The examples are real: they come from Lessons 1–5
+then open the answer. The examples are real: they come from Lessons 1–6
 (MgO bulk, then LiF vacancy endpoints and NEB) in this repository, including the
 predictions that were wrong.
 
@@ -208,7 +208,7 @@ scale. 0.1 eV would mean near-liquid mobility at room temperature.
 Barrier scale follows lattice tightness and ionicity.
 </details>
 
-## Example 9 — Where is the MgO gap?
+### Example 9 — Where is the MgO gap?
 
 **Question:** DOS gave a gap of 4.48 eV, but where in k-space is the
 smallest gap — Gamma, X, or L?
@@ -217,7 +217,7 @@ smallest gap — Gamma, X, or L?
 <summary>Answer</summary>
 
 Gamma. The valence band maximum and conduction band minimum are both
-at Gamma, so the gap is direct: 4.851 eV (PBE) along the
+at Gamma, so the gap is direct: 4.475 eV (PBE) along the
 Gamma-X-W-Gamma-L path.
 
 </details>

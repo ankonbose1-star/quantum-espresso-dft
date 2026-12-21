@@ -31,6 +31,7 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           PR_NUMBER: ${{ github.event.pull_request.number }}
           BASE_REF: ${{ github.base_ref }}
+          GEMINI_CLI_TRUST_WORKSPACE: "true"
         run: |
           git diff "origin/${BASE_REF}...HEAD" > /tmp/pr.diff
           head -c 120000 /tmp/pr.diff > /tmp/pr-trimmed.diff
@@ -45,5 +46,21 @@ jobs:
             echo "=== PULL REQUEST DIFF ==="
             cat /tmp/pr-trimmed.diff
           } > /tmp/audit-prompt.txt
-          timeout 300 gemini -m "$GEMINI_MODEL" -p "$(cat /tmp/audit-prompt.txt)" > /tmp/audit.md
+          set +e
+          timeout 300 gemini --skip-trust -m "$GEMINI_MODEL" -p "$(cat /tmp/audit-prompt.txt)" > /tmp/audit.md 2> /tmp/audit.err
+          code=$?
+          set -e
+          if [ "$code" -ne 0 ] || [ ! -s /tmp/audit.md ]; then
+            {
+              echo "AUDIT (Gemini): failed to run (exit $code)"
+              echo
+              echo "Last error output (key redacted):"
+              echo '```'
+              tail -n 40 /tmp/audit.err | python3 -c "import os,sys; print(sys.stdin.read().replace(os.environ.get('GEMINI_API_KEY',''), '[redacted]'))"
+              echo '```'
+            } > /tmp/audit-failed.md
+            gh pr comment "$PR_NUMBER" --body-file /tmp/audit-failed.md
+            if [ "$code" -eq 0 ]; then code=1; fi
+            exit "$code"
+          fi
           gh pr comment "$PR_NUMBER" --body-file /tmp/audit.md

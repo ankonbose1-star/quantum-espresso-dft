@@ -208,6 +208,20 @@ scale. 0.1 eV would mean near-liquid mobility at room temperature.
 Barrier scale follows lattice tightness and ionicity.
 </details>
 
+## Lesson 6 — Where is the MgO gap?
+
+**Question:** DOS gave a gap of 4.48 eV, but where in k-space is the
+smallest gap — Gamma, X, or L?
+
+<details>
+<summary>Answer</summary>
+
+Gamma. The valence band maximum and conduction band minimum are both
+at Gamma, so the gap is direct: 4.851 eV (PBE) along the
+Gamma-X-W-Gamma-L path.
+
+</details>
+
 ## Keep your own logbook
 
 For every calculation, before running, write five lines:

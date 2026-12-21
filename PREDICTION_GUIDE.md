@@ -208,7 +208,7 @@ scale. 0.1 eV would mean near-liquid mobility at room temperature.
 Barrier scale follows lattice tightness and ionicity.
 </details>
 
-## Lesson 6 — Where is the MgO gap?
+## Example 9 — Where is the MgO gap?
 
 **Question:** DOS gave a gap of 4.48 eV, but where in k-space is the
 smallest gap — Gamma, X, or L?

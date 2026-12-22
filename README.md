@@ -61,6 +61,9 @@ path from when the calculations were run.
 - Pseudopotentials are named and sourced, not redistributed here.
 - Unpublished research systems stay private; only textbook systems are public.
 - If a lesson contains a mistake, I correct it and note what changed.
+- AI tools help audit my pull requests and write some plotting scripts;
+  where that happens, the lesson says so. The calculations, predictions
+  and merge decisions are mine.
 
 ## Tools
 

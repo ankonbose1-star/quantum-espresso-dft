@@ -58,6 +58,14 @@ outputs are in `outputs/`, parsed results in
 `data/convergence_results.csv`. Same pass rule as Lesson 1: energy
 change < 1 meV/atom for two successive steps.
 
+![LiF convergence](figures/convergence.svg)
+
+The plot is generated from the CSV by
+[`scripts/plot_convergence.py`](scripts/plot_convergence.py), written
+with AI assistance and checked against the CSV; I am still learning
+Python. It shows the absolute energy step between successive settings
+against my 1 meV/atom pass rule.
+
 **ecutwfc** (ecutrho = 640 Ry fixed, 8×8×8):
 
 | ecutwfc (Ry) | E (Ry) | step (meV/atom) | P (kbar) |

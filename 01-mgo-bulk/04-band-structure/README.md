@@ -28,7 +28,7 @@ reason when I made the prediction.
 
 ## 3. Inputs, explained
 
-The three input files are kept in [`inputs/`](inputs/), exactly as I ran
+The three input files are kept in this folder, exactly as I ran
 them, so the link between input, output and lesson text is preserved:
 
 1. [`MgO.in`](MgO.in) — the SCF run. It uses the Lesson 1

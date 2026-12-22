@@ -222,6 +222,21 @@ Gamma-X-W-Gamma-L path.
 
 </details>
 
+### Example 10 — How high are the optical phonons?
+
+**Question:** At Gamma the acoustic phonons are 0 cm⁻¹. Will the optical
+phonons be close to that, or much higher? And will LO and TO be equal?
+
+<details>
+<summary>Answer</summary>
+
+Much higher, and not equal. TO is 372 cm⁻¹ and LO is 682 cm⁻¹. Phonon
+frequency follows bond stiffness and atomic mass, not the electronic
+band gap. MgO is ionic, so the longitudinal mode builds a macroscopic
+electric field that stiffens it — that is the LO–TO splitting.
+
+</details>
+
 ## Keep your own logbook
 
 For every calculation, before running, write five lines:

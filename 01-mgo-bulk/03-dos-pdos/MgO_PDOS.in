@@ -1,4 +1,4 @@
-&PROJWfC
+&PROJWFC
     prefix = 'MgO_scf'
     outdir = './MgO/'
     filpdos = 'MgO_pdos'

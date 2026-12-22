@@ -1,8 +1,8 @@
 &CONTROL
     outdir = './LiF/'
-    pseudo_dir = '/home/ubuntu/pseudo/SSSP_PBEsol_Efficiency'
+    pseudo_dir = './pseudo'
     prefix = 'LiF_neb'
-    tprnfor = true
+    tprnfor = .true.
     calculation = 'scf'
     verbosity = 'high'
 /

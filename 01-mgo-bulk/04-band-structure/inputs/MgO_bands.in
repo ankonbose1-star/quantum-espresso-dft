@@ -2,7 +2,7 @@
   calculation = 'bands'
   prefix = 'MgO'
   outdir = './tmp/'
-  pseudo_dir = '/home/ankon/pseudo/SSSP_PBE_Efficiency'
+  pseudo_dir = './pseudo'
 /
 &SYSTEM
   ibrav = 2

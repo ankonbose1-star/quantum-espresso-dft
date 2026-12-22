@@ -49,6 +49,11 @@ Python scripts in the lessons need only `numpy`, `matplotlib` and `ase`
 (Lesson 4 structure scripts):
 `pip install -r requirements.txt`.
 
+Inputs use `pseudo_dir = './pseudo'`: put your SSSP pseudopotentials in
+a folder named `pseudo` next to the input file, or change `pseudo_dir`
+to your own pseudopotential folder. The raw outputs still show my own
+path from when the calculations were run.
+
 ## Ground rules I follow here
 
 - Convergence before production runs: no result rests on untested settings.

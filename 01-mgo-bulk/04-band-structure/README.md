@@ -23,8 +23,9 @@ lesson; only the k-points change.
 
 ## 2. Predict before running
 
-I predicted the smallest gap would be at Gamma. I did not know the
-reason when I made the prediction.
+The smallest gap should be at Gamma: the valence-band top (O 2p) and
+the conduction-band bottom (Mg 3s) both reach their extrema there in
+rocksalt MgO, making the gap direct.
 
 ## 3. Inputs, explained
 

@@ -54,3 +54,7 @@ It was written with AI help (Gemini) and checked against the raw
 frequency data; I am still learning Python.
 
 
+
+Run order: SCF, then ph.x, then q2r.x and matdyn.x in the folder that
+contains the `MgO.dyn*` files. In this repository those raw files are
+under `outputs/`, so copy them next to the inputs or run from `outputs/`.

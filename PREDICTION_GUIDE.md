@@ -9,7 +9,7 @@ teaches more than a right answer copied from an output file.
 
 This guide turns that habit into a method. Each example below gives you
 **options first**. Choose one, write your reason in one sentence, and only
-then open the answer. The examples are real: they come from Lessons 1–6
+then open the answer. The examples are real: they come from Lessons 1–7
 (MgO bulk, then LiF vacancy endpoints and NEB) in this repository, including the
 predictions that were wrong.
 

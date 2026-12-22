@@ -1,9 +1,17 @@
 import numpy as np
+import matplotlib
+matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+from pathlib import Path
+
+BASE = Path(__file__).resolve().parent.parent
+OUT = BASE / "outputs"
+FIG = BASE / "figures"
+FIG.mkdir(exist_ok=True)
 
 # ১. ডেটা লোড
-disp = np.loadtxt("MgO.freq.gp")              # col 0: q-path, col 1-6: freq (cm^-1)
-dos = np.loadtxt("MgO.phdos", comments="#")   # col 0: freq (cm^-1), col 1: Total, col 2: Mg, col 3: O
+disp = np.loadtxt(OUT / "MgO.freq.gp")              # col 0: q-path, col 1-6: freq (cm^-1)
+dos = np.loadtxt(OUT / "MgO.phdos", comments="#")   # col 0: freq (cm^-1), col 1: Total, col 2: Mg, col 3: O
 
 # ২. MgO_matdyn_disp.in অনুযায়ী হাই-সিমেট্রি পয়েন্টের ইনডেক্স
 tick_indices = [0, 40, 60, 75, 115, 150, 175, 190, 220, 245]
@@ -69,6 +77,5 @@ secax = ax2.secondary_yaxis(
 secax.set_ylabel("Frequency (THz)", fontsize=12)
 secax.tick_params(direction="in")
 
-plt.savefig("MgO_phonon_dispersion_dos.png", dpi=300, bbox_inches="tight")
-plt.savefig("MgO_phonon_dispersion_dos.pdf", bbox_inches="tight")
-plt.show()
+plt.savefig(FIG / "MgO_phonon_dispersion_dos.png", dpi=300, bbox_inches="tight")
+plt.savefig(FIG / "MgO_phonon_dispersion_dos.pdf", bbox_inches="tight")

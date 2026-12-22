@@ -6,4 +6,4 @@ I am still learning DFT. These are Lessons 4 and 5 of my learning repo:
   (the 01 is the order inside this topic, not the lesson number).
 - **Lesson 5** — `02-neb/`: CI-NEB migration barrier, 0.713 eV.
 
-Lessons 1-3 and 6 are MgO, in `01-mgo-bulk/`.
+Lessons 1-3, 6 and 7 are MgO, in `01-mgo-bulk/`.

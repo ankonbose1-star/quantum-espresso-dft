@@ -2,10 +2,10 @@
    etot_conv_thr = 1.0d-6
    forc_conv_thr = 1.0d-5
    outdir = './LiF/'
-   pseudo_dir = '/home/ubuntu/pseudo/SSSP_PBEsol_Efficiency'
+   pseudo_dir = './pseudo'
    prefix = 'LiF_vacancy2'
-   tprnfor = true
-   tstress = true
+   tprnfor = .true.
+   tstress = .true.
    calculation = 'relax'
    verbosity = 'high'
 /

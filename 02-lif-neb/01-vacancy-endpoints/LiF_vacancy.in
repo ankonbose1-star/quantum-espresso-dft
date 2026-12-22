@@ -27,8 +27,8 @@
    ion_dynamics = 'bfgs'
 /
 ATOMIC_SPECIES
-F 18.998403163 f_pbesol_v1.4.uspp.F.UPF
-Li 6.94 li_pbesol_v1.4.uspp.F.UPF
+F 18.998 f_pbesol_v1.4.uspp.F.UPF
+Li 6.941 li_pbesol_v1.4.uspp.F.UPF
 
 K_POINTS automatic
 4 4 4 0 0 0

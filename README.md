@@ -28,14 +28,17 @@ Start with Lesson 1 and work in order. Every lesson follows the same pattern:
 | [3](01-mgo-bulk/03-dos-pdos/README.md) | MgO bulk | DOS and PDOS: reading which orbitals form the bands (PBE gap 4.48 eV vs experiment ~7.8 eV) | Complete (18 Dec 2026) |
 | [4](02-lif-neb/01-vacancy-endpoints/README.md) | LiF supercell | PBEsol convergence and lattice (4.007 Å vs 4.03 Å), charged Li⁺ vacancy, relaxing both endpoints (energies equal within 0.001 meV) | Complete (20 Dec 2026) |
 | [5](02-lif-neb/02-neb/README.md) | LiF supercell | Climbing-image NEB migration barrier between the Lesson 4 endpoints (0.713 eV) | Complete (20 Dec 2026) |
+| [6](01-mgo-bulk/04-band-structure/README.md) | MgO bulk | Band structure along Γ–X–W–Γ–L (direct gap 4.475 eV at Γ) | Complete (21 Dec 2026) |
+| [7](01-mgo-bulk/05-phonon/README.md) | MgO bulk | DFPT phonons: dispersion, DOS, LO–TO splitting (TO 372, LO 682 cm⁻¹) | Complete (22 Dec 2026) |
 
 Earlier practice work (SnTe convergence, MoS2 adsorption) is described under
 `00-earlier-practice/`; those files are not uploaded yet, only the README
 labelling their limitations.
-Lesson 4 lives in `02-lif-neb/01-vacancy-endpoints/` and Lesson 5 in
-`02-lif-neb/02-neb/`. A band-structure lesson
-for MgO is planned after the LiF lessons; Lesson 3 covers DOS/PDOS and why
-the PBE gap (4.48 eV) underestimates experiment (~7.8 eV).
+Folder numbers are the order inside each topic, not the lesson number:
+Lesson 4 lives in `02-lif-neb/01-vacancy-endpoints/`, Lesson 5 in
+`02-lif-neb/02-neb/`, Lesson 6 in `01-mgo-bulk/04-band-structure/` and
+Lesson 7 in `01-mgo-bulk/05-phonon/`. Lesson 2 also has a PBEsol
+extension (A = 4.2167 Å).
 
 File names are kept exactly as the calculations were run, including mixed
 capitalisation (`MgO_scf.in`, `MgO_DOS.in`) — renaming them afterwards would
@@ -56,10 +59,11 @@ Python scripts in the lessons need only `numpy`, `matplotlib` and `ase`
 
 ## Tools
 
-- Quantum ESPRESSO v.7.5 (`pw.x`, `dos.x`, `projwfc.x`); Lesson 4
+- Quantum ESPRESSO v.7.5 (`pw.x`, `dos.x`, `projwfc.x`, `bands.x`,
+  `ph.x`, `q2r.x`, `matdyn.x`); Lesson 4
   endpoint reruns and Lesson 5 `neb.x` ran with v.7.6 on AWS
-- SSSP pseudopotentials (Efficiency set; PBE for Lessons 1–3, PBEsol
-  for Lessons 4–5;
+- SSSP pseudopotentials (Efficiency set; PBE for Lessons 1–3 and 6–7, PBEsol
+  for Lessons 4–5 and the Lesson 2 extension;
   https://www.materialscloud.org/discover/sssp) — check the SSSP page for
   the recommended cutoffs for your elements before you run.
 - Experimental MgO reference values used for comparison (not calculated

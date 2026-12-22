@@ -197,7 +197,9 @@ same charge.
 Endpoint settings (`LiF_vacancy.in`, `LiF_vacancy2.in` — `diff` shows
 they differ only in `prefix` and atomic positions):
 `calculation = 'relax'` (cell fixed at the relaxed lattice; vc-relaxing
-a vacancy cell would shrink the cell around the defect), 60/480 Ry,
+the charged vacancy cell carries about +99 kbar of pressure, so
+vc-relax would expand the cell around the defect instead of keeping the
+bulk lattice), 60/480 Ry,
 4×4×4 k-grid, `tot_charge = -1`, `forc_conv_thr = 1.0d-5`,
 `etot_conv_thr = 1.0d-6`. SCF needed gentler mixing than bulk:
 `conv_thr = 1.0d-7`, `mixing_beta = 0.2`, `mixing_mode = 'local-TF'`

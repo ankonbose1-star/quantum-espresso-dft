@@ -34,7 +34,8 @@ The barrier is the saddle energy minus the endpoint energy.
 
 Recorded before the input was written:
 
-- **My prediction: barrier less than 0.1 eV.** Wrong by ~7×.
+- **My prediction: barrier less than 0.1 eV.** Wrong by ~7×: the hopping Li⁺ squeezes between two F⁻, and the
+  charged cell adds an electrostatic penalty.
 - **Mentor estimate: 0.5–1.0 eV**, because the hopping Li⁺ squeezes
   between two F⁻ in a strongly ionic, small-lattice crystal; 0.1 eV
   would mean near-liquid mobility. Confirmed.

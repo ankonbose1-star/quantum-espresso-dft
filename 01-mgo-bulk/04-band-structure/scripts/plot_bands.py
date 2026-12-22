@@ -19,7 +19,7 @@ LESSON = Path(__file__).resolve().parents[1]
 DATA = LESSON / "outputs" / "MgO_bands.dat"
 FIGURE = LESSON / "figures" / "MgO_band_structure.svg"
 
-# Labels and segment lengths come from inputs/MgO_bands.in:
+# Labels and segment lengths come from MgO_bands.in:
 # Gamma -> X -> W -> Gamma -> L, 20 intervals per segment, 81 points.
 LABELS = ["Γ", "X", "W", "Γ", "L"]
 LABEL_INDICES = [0, 20, 40, 60, 80]

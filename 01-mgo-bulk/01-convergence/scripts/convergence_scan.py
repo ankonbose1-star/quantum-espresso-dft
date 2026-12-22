@@ -75,7 +75,7 @@ def run(inputs: list[Path], np: int) -> None:
         print(f"=== {inp.stem} ===", flush=True)
         with out.open("w") as fh:
             subprocess.run(["mpirun", "-np", str(np), "pw.x", "-nk", str(np),
-                            "-in", str(inp)], stdout=fh, check=True)
+                            "-in", str(inp)], stdout=fh, cwd=ROOT, check=True)
 
 
 def parse(out: Path) -> tuple[float, float]:

@@ -78,4 +78,3 @@ secax.set_ylabel("Frequency (THz)", fontsize=12)
 secax.tick_params(direction="in")
 
 plt.savefig(FIG / "MgO_phonon_dispersion_dos.png", dpi=300, bbox_inches="tight")
-plt.savefig(FIG / "MgO_phonon_dispersion_dos.pdf", bbox_inches="tight")

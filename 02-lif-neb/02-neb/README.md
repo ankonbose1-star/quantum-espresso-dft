@@ -34,8 +34,7 @@ The barrier is the saddle energy minus the endpoint energy.
 
 Recorded before the input was written:
 
-- **My prediction: barrier less than 0.1 eV.** Wrong by ~7×: the hopping Li⁺ squeezes between two F⁻, and the
-  charged cell adds an electrostatic penalty.
+- **My prediction: barrier less than 0.1 eV.** Wrong by ~7×.
 - **Mentor estimate: 0.5–1.0 eV**, because the hopping Li⁺ squeezes
   between two F⁻ in a strongly ionic, small-lattice crystal; 0.1 eV
   would mean near-liquid mobility. Confirmed.
@@ -88,10 +87,8 @@ END
   an SCF. `electron_maxstep = 300` was also set (a leftover safety
   margin from the failed runs in §6; it is not reached).
 
-The input is published exactly as run, including the AWS
-`pseudo_dir = '/home/ubuntu/pseudo/SSSP_PBEsol_Efficiency'` — change
-it to your own path (on my laptop it is
-`/home/ankon/pseudo/SSSP_PBEsol_Efficiency`).
+The input uses `pseudo_dir = './pseudo'` — point it to your own
+SSSP PBEsol Efficiency folder before running.
 
 ## 4. Run it
 

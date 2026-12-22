@@ -43,7 +43,7 @@ frequencies anywhere on the path, so the structure is dynamically
 stable. In the phonon DOS the low
 part is mostly Mg and the high part mostly O, because O is lighter.
 
-Dielectric constant ε∞ = 3.155 from the ph.x output.
+
 
 ## Plot
 
@@ -53,5 +53,4 @@ The plot script is [`scripts/plot_mgo_phonon.py`](scripts/plot_mgo_phonon.py).
 It was written with AI help (Gemini) and checked against the raw
 frequency data; I am still learning Python.
 
-Raw outputs (ph.x output, dynamical matrices, modes file) are added in
-a follow-up commit to keep this change reviewable.
+

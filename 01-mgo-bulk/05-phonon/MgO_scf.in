@@ -1,6 +1,6 @@
 &CONTROL
     outdir = './phonon'
-    pseudo_dir = '/home/ankon/pseudo/SSSP_PBE_Efficiency'
+    pseudo_dir = './pseudo'  ! change to your SSSP PBE Efficiency folder
     prefix = 'MgO_ph'
     tprnfor = true
     tstress = true

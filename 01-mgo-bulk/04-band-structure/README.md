@@ -1,39 +1,97 @@
 # Lesson 6 — MgO band structure
 
-I am still learning DFT. In Lesson 3, my DOS gave a PBE gap of 4.48 eV, but DOS
-cannot say where in k-space the gap lives. This lesson answers that.
+I am still learning DFT. In Lesson 3, my DOS gave a PBE gap of 4.48 eV,
+but a DOS cannot say *where* in k-space the gap lives. This lesson
+answers that question with a band structure along a chosen path through
+the Brillouin zone.
 
-## Prediction (before running)
+![MgO band structure](figures/MgO_band_structure.svg)
 
-I predicted the smallest gap would be at Gamma. I did not know the reason.
+The plot is generated from [`outputs/MgO_bands.dat`](outputs/MgO_bands.dat)
+by [`scripts/plot_bands.py`](scripts/plot_bands.py). The script was
+written with AI assistance and checked against the raw data; I am still
+learning Python. Energies in the plot are shifted so the valence-band
+maximum is at 0 eV.
 
-## What I ran
+## 1. Crystal structure first
 
-1. SCF at my relaxed lattice (A = 4.249 Å, Lesson 2), ecutwfc 90 Ry,
-   ecutrho 540 Ry, 8x8x8 k-points (`inputs/MgO.in`).
-2. `calculation = 'bands'` with `nbnd = 12` and a `K_POINTS crystal_b` path:
-   Gamma -> X -> W -> Gamma -> L, 20 points per segment
-   (`inputs/MgO_bands.in`, same prefix/outdir as the SCF).
-3. `bands.x` to write `MgO_bands.dat` (`inputs/MgO_bandsx.in`).
+MgO is rocksalt (face-centred cubic). I use the two-atom primitive cell
+from the earlier MgO lessons: Mg at (0, 0, 0) and O at (1/2, 1/2, 1/2)
+in crystal coordinates, with my PBE relaxed lattice parameter
+A = 4.249 Å from Lesson 2. Nothing about the structure changes in this
+lesson; only the k-points change.
 
-Update `pseudo_dir` in the inputs to your own pseudopotential folder.
+## 2. Prediction (before running)
 
-## Result
+I predicted the smallest gap would be at Gamma. I did not know the
+reason when I made the prediction.
 
-- Valence band maximum: Gamma, 5.372 eV
-- Conduction band minimum: Gamma, 9.847 eV
-- Direct gap at Gamma: 4.475 eV (PBE)
+## 3. Inputs, explained
 
-My prediction was right. The gap is direct at Gamma, and 4.475 eV matches
-the Lesson 3 DOS gap of 4.48 eV, as it should for the same cell.
+The three input files are kept in [`inputs/`](inputs/), exactly as I ran
+them, so the link between input, output and lesson text is preserved:
 
-## Mistake I made and fixed
+1. [`inputs/MgO.in`](inputs/MgO.in) — the SCF run. It uses the Lesson 1
+   production settings: ecutwfc = 90 Ry, ecutrho = 540 Ry and an
+   8×8×8 k-grid at A = 4.249 Å. This run makes the charge density.
+2. [`inputs/MgO_bands.in`](inputs/MgO_bands.in) — the same cell and
+   cutoffs, but `calculation = 'bands'`, `nbnd = 12`, and
+   `K_POINTS crystal_b` with the path Gamma -> X -> W -> Gamma -> L,
+   20 intervals per segment (81 k-points in total). It must use the
+   same `prefix` and `outdir` as the SCF, because it reads the SCF
+   charge density and only diagonalises at the path k-points.
+3. [`inputs/MgO_bandsx.in`](inputs/MgO_bandsx.in) — the small
+   `bands.x` post-processing input that writes
+   `outputs/MgO_bands.dat`, the file the plot script reads.
 
-My first bands run read an old SCF charge density from before the vc-relax
-(A = 4.212 Å), so it gave 4.851 eV. An audit caught the `alat` vs
-`celldm(1)` mismatch in the output. Rerunning the SCF and bands cleanly
-at A = 4.249 Å gave 4.475 eV.
+Update `pseudo_dir` in the inputs to your own pseudopotential folder
+before running.
 
-`bands.x` also failed once with "reading bands namelist" because my input
-file had no trailing newline after the final `/`. Fixed with
+## 4. Run it
+
+```bash
+pw.x < inputs/MgO.in > MgO.out
+pw.x < inputs/MgO_bands.in > MgO_bands.out
+bands.x < inputs/MgO_bandsx.in
+python3 scripts/plot_bands.py
+```
+
+Run the SCF first, from a clean `outdir`. The bands run is not
+self-consistent, so it inherits whatever charge density it finds.
+
+## 5. Check your result
+
+From `outputs/MgO_bands.dat` (81 k-points, 12 bands; 8 valence
+electrons, so the first 4 bands are occupied):
+
+- Valence-band maximum: Gamma, 5.372 eV
+- Conduction-band minimum: Gamma, 9.847 eV
+- Direct gap at Gamma: 9.847 − 5.372 = **4.475 eV** (PBE)
+
+My prediction was right: the gap is direct at Gamma. The value also
+matches the Lesson 3 DOS gap of 4.48 eV, as it should for the same cell
+and settings — that agreement is the check that both lessons are
+describing the same electronic structure. As in Lesson 3, PBE
+underestimates the experimental gap (~7.8 eV); that is a known
+limitation of the functional, not a convergence failure.
+
+## 6. Mistakes I made and fixed
+
+My first bands run read an old SCF charge density from before the
+vc-relax (A = 4.212 Å), so it gave a gap of 4.851 eV. An audit caught
+the `alat` vs `celldm(1)` mismatch in the output. Rerunning the SCF
+and bands cleanly at A = 4.249 Å gave 4.475 eV. Lesson: a
+non-self-consistent run silently trusts the density it finds, so check
+which SCF produced it.
+
+`bands.x` also failed once with "reading bands namelist" because my
+input file had no trailing newline after the final `/`. Fixed with
 `echo >> MgO_bandsx.in`.
+
+## 7. Try it yourself
+
+Before running anything, predict what happens to the gap if you repeat
+this lesson at the experimental lattice parameter A = 4.212 Å instead
+of my relaxed 4.249 Å: larger, smaller, or almost unchanged — and why?
+Then run the SCF and bands cleanly at that lattice and compare with
+your prediction.

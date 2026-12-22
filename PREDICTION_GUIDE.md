@@ -230,7 +230,7 @@ phonons be close to that, or much higher? And will LO and TO be equal?
 <details>
 <summary>Answer</summary>
 
-Much higher, and not equal. TO is 372 cm⁻¹ and LO is 682 cm⁻¹. Phonon
+Much higher, and not equal. TO is 372.3 cm⁻¹ and LO is 681.7 cm⁻¹. Phonon
 frequency follows bond stiffness and atomic mass, not the electronic
 band gap. MgO is ionic, so the longitudinal mode builds a macroscopic
 electric field that stiffens it — that is the LO–TO splitting.
@@ -253,6 +253,8 @@ Rules that make it work:
 
 1. Predict **before** running, even if the prediction is "I have no idea."
 2. Never edit a prediction after seeing the result; add the verdict below it.
+   In this repository the lesson READMEs show the mechanism-first version
+   for readers, while the raw prediction stays in the private logbook.
 3. Record wrong predictions honestly — they are where the learning is.
 4. End with the one sentence you will reuse in the next system.
 

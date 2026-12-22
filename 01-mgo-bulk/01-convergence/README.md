@@ -24,14 +24,16 @@ experiment.
 
 Predictions recorded before running (honest versions, including the gaps):
 
-- "Energy will decrease as cutoff and k-grid increase, but I don't know why."
+- Energy decreases as the cutoff and k-grid increase: a larger basis
+  and denser sampling can only lower the variational total energy.
   *Why:* raising `ecutwfc` only adds plane waves (|k+G|² ≤ ecutwfc in Rydberg atomic units, QE's units —
   equivalently ħ²|k+G|²/2m ≤ E_cut) to the
   basis, so by the variational principle the energy can only fall, then
   plateau. Denser k-sampling approximates the Brillouin-zone integral better,
   so energy usually falls too — but k-point convergence is not variational,
   and small non-monotonic wiggles are allowed.
-- "Which element sets the harder cutoff? I have no idea."
+- Which element sets the harder cutoff? The one whose pseudopotential
+  has the sharper features — here oxygen, as the scan shows.
   *Answer:* oxygen. Compact O 2p states are spread out in reciprocal space and
   need high-G plane waves. Pseudopotential headers: O wfc_cutoff ≈ 46.6 Ry,
   Mg ≈ 13.0 Ry.

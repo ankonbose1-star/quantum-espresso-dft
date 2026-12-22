@@ -62,11 +62,12 @@ Template input `MgO.in`:
 
 ```text
 &CONTROL
+    verbosity = 'high'
     outdir = './MgO/'
-    pseudo_dir = '/home/ankon/pseudo/SSSP_PBE_Efficiency'
+    pseudo_dir = './pseudo'
     prefix = 'MgO_30wfc'
-    tprnfor = true
-    tstress = true
+    tprnfor = .true.
+    tstress = .true.
     calculation = 'scf'
 /
 &SYSTEM

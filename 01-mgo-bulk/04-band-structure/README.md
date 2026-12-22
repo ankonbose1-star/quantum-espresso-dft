@@ -31,16 +31,16 @@ reason when I made the prediction.
 The three input files are kept in [`inputs/`](inputs/), exactly as I ran
 them, so the link between input, output and lesson text is preserved:
 
-1. [`inputs/MgO.in`](inputs/MgO.in) — the SCF run. It uses the Lesson 1
+1. [`MgO.in`](MgO.in) — the SCF run. It uses the Lesson 1
    production settings: ecutwfc = 90 Ry, ecutrho = 540 Ry and an
    8×8×8 k-grid at A = 4.249 Å. This run makes the charge density.
-2. [`inputs/MgO_bands.in`](inputs/MgO_bands.in) — the same cell and
+2. [`MgO_bands.in`](MgO_bands.in) — the same cell and
    cutoffs, but `calculation = 'bands'`, `nbnd = 12`, and
    `K_POINTS crystal_b` with the path Gamma -> X -> W -> Gamma -> L,
    20 intervals per segment (81 k-points in total). It must use the
    same `prefix` and `outdir` as the SCF, because it reads the SCF
    charge density and only diagonalises at the path k-points.
-3. [`inputs/MgO_bandsx.in`](inputs/MgO_bandsx.in) — the small
+3. [`MgO_bandsx.in`](MgO_bandsx.in) — the small
    `bands.x` post-processing input that writes
    `outputs/MgO_bands.dat`, the file the plot script reads.
 
@@ -50,9 +50,9 @@ before running.
 ## 4. Run it
 
 ```bash
-pw.x < inputs/MgO.in > MgO.out
-pw.x < inputs/MgO_bands.in > MgO_bands.out
-bands.x < inputs/MgO_bandsx.in
+pw.x < MgO.in > outputs/MgO.out
+pw.x < MgO_bands.in > outputs/MgO_bands.out
+bands.x < MgO_bandsx.in
 python3 scripts/plot_bands.py
 ```
 

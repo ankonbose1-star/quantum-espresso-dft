@@ -58,14 +58,6 @@ outputs are in `outputs/`, parsed results in
 `data/convergence_results.csv`. Same pass rule as Lesson 1: energy
 change < 1 meV/atom for two successive steps.
 
-![LiF convergence](figures/convergence.svg)
-
-The plot is generated from the CSV by
-[`scripts/plot_convergence.py`](scripts/plot_convergence.py), written
-with AI assistance and checked against the CSV; I am still learning
-Python. It shows the absolute energy step between successive settings
-against my 1 meV/atom pass rule.
-
 **ecutwfc** (ecutrho = 640 Ry fixed, 8×8×8):
 
 | ecutwfc (Ry) | E (Ry) | step (meV/atom) | P (kbar) |
@@ -193,7 +185,7 @@ endpoints still matched, which is why it survived until an audit
 cross-checked the electron count and noticed the Lesson 5 smearing
 shift. The endpoints were rerun with `tot_charge = -1` (on AWS,
 QE v.7.6, 8 cores; inputs published as run, so `pseudo_dir` points
-to `/home/ubuntu/...` — change it to your own path) and every number
+in the raw output logs only — inputs use `./pseudo`) and every number
 below is from the corrected outputs. With the correct charge the
 cell is a true wide-gap insulator and `occupations = 'fixed'`
 converges cleanly in under a minute per endpoint. Honest scope note: a periodically repeated charged

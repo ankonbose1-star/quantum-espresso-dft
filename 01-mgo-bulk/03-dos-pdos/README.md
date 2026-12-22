@@ -27,7 +27,8 @@ Experimental MgO gap ≈ 7.8 eV. The prediction recorded before running was
 - PBE's self-interaction error pushes occupied states up and unoccupied
   states down, squeezing the gap further.
 
-Expectation after the explanation: PBE gap ≈ 4.5–5 eV, but DOS shape and
+> **Post-theory expectation** (after the explanation above, not the
+> original prediction): PBE gap ≈ 4.5–5 eV, but DOS shape and
 orbital character qualitatively right — O 2p valence top, Mg-derived
 conduction bottom. **Energies wrong, anatomy right.**
 

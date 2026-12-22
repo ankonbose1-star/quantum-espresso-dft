@@ -29,7 +29,7 @@ Start with Lesson 1 and work in order. Every lesson follows the same pattern:
 | [4](02-lif-neb/01-vacancy-endpoints/README.md) | LiF supercell | PBEsol convergence and lattice (4.007 Å vs 4.03 Å), charged Li⁺ vacancy, relaxing both endpoints (energies equal within 0.001 meV) | Complete (20 Dec 2026) |
 | [5](02-lif-neb/02-neb/README.md) | LiF supercell | Climbing-image NEB migration barrier between the Lesson 4 endpoints (0.713 eV) | Complete (20 Dec 2026) |
 | [6](01-mgo-bulk/04-band-structure/README.md) | MgO bulk | Band structure along Γ–X–W–Γ–L (direct gap 4.475 eV at Γ) | Complete (21 Dec 2026) |
-| [7](01-mgo-bulk/05-phonon/README.md) | MgO bulk | DFPT phonons: dispersion, DOS, LO–TO splitting (TO 372, LO 682 cm⁻¹) | Complete (22 Dec 2026) |
+| [7](01-mgo-bulk/05-phonon/README.md) | MgO bulk | DFPT phonons: dispersion, DOS, LO–TO splitting (TO 372.3, LO 681.7 cm⁻¹) | Complete (22 Dec 2026) |
 
 Earlier practice work (SnTe convergence, MoS2 adsorption) is described under
 `00-earlier-practice/`; those files are not uploaded yet, only the README

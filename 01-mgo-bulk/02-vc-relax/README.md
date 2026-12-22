@@ -105,3 +105,26 @@ near its minimum, which is why a 42 kbar pressure buys only 3.2 meV/atom.
 - Run, check `JOB DONE`, final pressure, and BFGS convergence.
 - Extract A from the final volume: A = (4V)^⅓ for `ibrav = 2`.
 - Compare with experiment and with your pre-run estimate.
+
+## Extension: PBEsol (22 December 2026)
+
+Later I repeated this vc-relax with PBEsol pseudopotentials
+(SSSP PBEsol Efficiency), changing only `pseudo_dir`, the pseudopotential
+filenames, and `prefix` (`MgO_vr_pbesol`). Cutoffs, k-grid, and starting
+A = 4.212 Å stayed the same, so the comparison is fair.
+
+My prediction before running: A between 4.20 and 4.22 Å, because PBEsol
+is built to give better lattice parameters for solids than PBE.
+
+Result: BFGS converged in 2 steps, final pressure -0.46 kbar, final
+volume 18.74439 Å³, so A = (4 × 18.74439)^⅓ = **4.2167 Å**. That is
+inside my predicted range and only +0.0047 Å above the experimental
+4.212 Å, compared with PBE's 4.249 Å (+0.037 Å).
+
+One trap I nearly fell into: `alat` in the output does not change during
+vc-relax. The relaxed lattice comes from the final volume or from the
+scaled `CELL_PARAMETERS` vectors, not from `alat` alone.
+
+Input: [`MgO_vr_pbesol.in`](MgO_vr_pbesol.in). Raw output:
+[`outputs/MgO_vr_pbesol.out`](outputs/MgO_vr_pbesol.out).
+Change `pseudo_dir` to your own path.

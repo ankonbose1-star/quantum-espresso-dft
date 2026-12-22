@@ -129,6 +129,7 @@ def main() -> None:
         return
     points = generate()
     if args.run:
+        OUTPUTS.mkdir(exist_ok=True)
         for point in points:
             inp = GENERATED / f"{point['name']}.in"
             out = OUTPUTS / f"{point['name']}.out"
@@ -136,6 +137,7 @@ def main() -> None:
             with out.open("w") as fh:
                 subprocess.run(["mpirun", "-np", "4", "pw.x", "-in", str(inp)],
                                stdout=fh, cwd=ROOT, check=True)
+        analyse()
 
 
 if __name__ == "__main__":

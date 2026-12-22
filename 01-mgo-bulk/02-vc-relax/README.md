@@ -122,8 +122,14 @@ inside my predicted range and only +0.0047 Å above the experimental
 4.212 Å, compared with PBE's 4.249 Å (+0.037 Å).
 
 One trap I nearly fell into: `alat` in the output does not change during
-vc-relax. The relaxed lattice comes from the final volume or from the
-scaled `CELL_PARAMETERS` vectors, not from `alat` alone.
+vc-relax. It stays at the starting value (7.9595 a.u. = 4.212 Å), so
+converting it directly gives the *starting* lattice, not the relaxed one.
+What changes is the `CELL_PARAMETERS` vectors. At the start each FCC
+primitive vector component is exactly 0.5 (half a face diagonal). In the
+final coordinates they are 0.500563, because the whole cell expanded
+slightly. The scale factor is 0.500563 / 0.5 = 1.001126, so
+A = 4.212 × 1.001126 = 4.2167 Å. The volume gives the same answer:
+A = (4 × 18.74439)^⅓ = 4.2167 Å.
 
 Input: [`MgO_vr_pbesol.in`](MgO_vr_pbesol.in). Raw output:
 [`outputs/MgO_vr_pbesol.out`](outputs/MgO_vr_pbesol.out).

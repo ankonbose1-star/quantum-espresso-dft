@@ -21,14 +21,14 @@ in crystal coordinates, with my PBE relaxed lattice parameter
 A = 4.249 Å from Lesson 2. Nothing about the structure changes in this
 lesson; only the k-points change.
 
-## 2. Prediction (before running)
+## 2. Predict before running
 
 I predicted the smallest gap would be at Gamma. I did not know the
 reason when I made the prediction.
 
 ## 3. Inputs, explained
 
-The three input files are kept in this folder, exactly as I ran
+The three input files are kept in [`inputs/`](inputs/), exactly as I ran
 them, so the link between input, output and lesson text is preserved:
 
 1. [`MgO.in`](MgO.in) — the SCF run. It uses the Lesson 1
@@ -75,7 +75,7 @@ describing the same electronic structure. As in Lesson 3, PBE
 underestimates the experimental gap (~7.8 eV); that is a known
 limitation of the functional, not a convergence failure.
 
-## 6. Mistakes I made and fixed
+## 6. Common mistakes (actually made here)
 
 My first bands run read an old SCF charge density from before the
 vc-relax (A = 4.212 Å), so it gave a gap of 4.851 eV. An audit caught
@@ -95,3 +95,9 @@ this lesson at the experimental lattice parameter A = 4.212 Å instead
 of my relaxed 4.249 Å: larger, smaller, or almost unchanged — and why?
 Then run the SCF and bands cleanly at that lattice and compare with
 your prediction.
+
+## Quick steps
+
+- [ ] SCF at A = 4.249 Å, then bands along Γ–X–W–Γ–L.
+- [ ] bands.x to extract the band energies.
+- [ ] Check: VBM 5.372 eV, CBM 9.847 eV, direct gap 4.475 eV at Γ.

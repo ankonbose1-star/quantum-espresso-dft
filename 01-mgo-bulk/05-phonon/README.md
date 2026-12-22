@@ -43,7 +43,7 @@ frequencies anywhere on the path, so the structure is dynamically
 stable. In the phonon DOS the low
 part is mostly Mg and the high part mostly O, because O is lighter.
 
-Dielectric constant ε∞ = 3.155 from the ph.x output.
+Dielectric constant ε∞ = 3.155 (ph.x output, added in the follow-up raw-output commit).
 
 ## Plot
 

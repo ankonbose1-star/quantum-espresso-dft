@@ -30,7 +30,9 @@ a neighbouring Li site (2.833 Å away, the Li–Li nearest-neighbour
 distance A/√2) for endpoint 2. By symmetry the two relaxed endpoints
 must have identical energy — that equality is our construction check.
 
-Pseudopotentials (SSSP PBEsol Efficiency, ultrasoft this time, not PAW):
+Pseudopotentials (SSSP PBEsol Efficiency, ultrasoft this time, not PAW —
+two pseudopotential families; ultrasoft usually needs a lower wavefunction
+cutoff but a larger density cutoff, PAW the reverse):
 `li_pbesol_v1.4.uspp.F.UPF` (3 valence electrons — the dense Li 1s is in
 valence) and `f_pbesol_v1.4.uspp.F.UPF` (7 valence electrons). Total
 10 valence electrons, 5 occupied bands.
@@ -207,6 +209,7 @@ bulk lattice), 60/480 Ry,
 4×4×4 k-grid, `tot_charge = -1`, `forc_conv_thr = 1.0d-5`,
 `etot_conv_thr = 1.0d-6`. SCF needed gentler mixing than bulk:
 `conv_thr = 1.0d-7`, `mixing_beta = 0.2`, `mixing_mode = 'local-TF'`
+(a gentler charge-mixing scheme that helps charged cells converge)
 (see mistakes). ASE's empty `&CELL`/`&FCP`/`&RISM` namelists were
 deleted: relax does not change the cell, and FCP (constant-potential
 electrochemistry) and RISM (implicit solvent) are lines nobody here can

@@ -94,8 +94,9 @@ points took 6–19 s each; the 8-atom conventional-cell runs took
 about 1–3 minutes each. I did not edit thirteen inputs by hand. Each
 scan is a loop over a template, changing only the strained quantity
 and `prefix`, running each point sequentially — not through my `qe`
-shell function, which backgrounds jobs and would have started all of
-them at once on 4 cores. The snippets below are the ones I used
+shell function (a personal shortcut on my laptop that backgrounds jobs;
+if you do not have one, the plain `mpirun` commands below are all you
+need), which would have started all of them at once on 4 cores. The snippets below are the ones I used
 (template names as published here); they write the inputs in
 [`inputs/`](inputs/) and the outputs beside them.
 

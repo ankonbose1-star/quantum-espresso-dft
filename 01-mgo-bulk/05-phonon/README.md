@@ -29,7 +29,8 @@ that stiffens it.
   Lesson 2, ecutwfc 90 Ry, ecutrho 540 Ry, 8×8×8 k-grid,
   prefix `MgO_ph`, outdir `./phonon`.
 - Phonons: [`MgO_ph.in`](MgO_ph.in), `ldisp = .true.`, 4×4×4 q-grid
-  (8 irreducible q-points). For an insulator, ph.x computes the
+  (8 irreducible q-points — the symmetry-unique ones actually computed).
+  For an insulator, ph.x computes the
   dielectric tensor and Born effective charges at Gamma automatically
   in this mode.
 - Force constants: [`MgO_q2r.in`](MgO_q2r.in).

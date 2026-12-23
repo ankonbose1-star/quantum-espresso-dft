@@ -163,7 +163,9 @@ Criterion first met at 80→90 Ry, confirmed at 90→100 Ry.
 **Production: ecutwfc = 90 Ry** — far above the 46.6 Ry header suggestion.
 Suggested cutoffs are starting points, not convergence.
 
-Pressure lesson: P = −338 kbar at 30 Ry is unphysical Pulay stress from the
+Pressure lesson: P = −338 kbar at 30 Ry is unphysical Pulay stress
+(the artificial pressure that appears when the plane-wave basis is too
+small to describe the crystal) from the
 incomplete basis. P still swings by ~3 kbar between 50 and 60 Ry
 (42.34 → 39.48 kbar) and only settles within ~0.4 kbar of +42 kbar at
 90–100 Ry — stress converges more slowly than energy. Positive
@@ -173,7 +175,9 @@ how much.
 
 ![ecutwfc convergence](figures/ecutwfc.svg)
 
-Sanity checks: forces exactly 0 by symmetry; 29 irreducible k-points from
+Sanity checks: forces exactly 0 by symmetry; 29 irreducible k-points
+(the symmetry-unique k-points QE actually computes; the rest are
+copies by symmetry) from
 the 8×8×8 grid; SCF accuracy ~5×10⁻¹⁰ Ry.
 
 ### 5.2 ecutrho scan (ecutwfc = 90 Ry, 8×8×8)

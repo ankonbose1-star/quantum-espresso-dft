@@ -1,5 +1,7 @@
 # Lesson 4 — LiF vacancy endpoints: the two pictures before a hop
 
+> New to a technical word here? See the [glossary](../../GLOSSARY.md).
+
 **Status: complete (20 December 2026).** New material, new functional:
 Lessons 1–3 used PBE on MgO; this lesson switches to **PBEsol** on LiF,
 because PBEsol usually gives lattice parameters closer to experiment for

@@ -47,3 +47,31 @@ Only words you need to run a step or judge a result are listed.
   the electron charge, `ΣZ_val − N_elec`. Getting its sign wrong
   simulates a different defect.
 - **Ry (Rydberg)** — the energy unit QE prints: 1 Ry = 13.6057 eV.
+
+- **BFGS** — the optimisation algorithm QE uses in relax/vc-relax: it
+  moves atoms (and cell) downhill in energy using forces and an
+  approximate curvature, until forces fall below the threshold.
+- **Tetrahedron method** — a way of integrating over the Brillouin zone
+  for DOS calculations, splitting it into tetrahedra; accurate for
+  insulators, no smearing width to choose.
+- **Smearing** — artificially broadening electronic occupation around
+  the Fermi level to help SCF convergence in metals. For a closed-shell
+  insulator it should not be needed; needing it is a warning sign.
+- **DOS / PDOS** — density of states: how many electronic states exist
+  at each energy. PDOS splits it by atom and orbital, showing which
+  orbitals form each band.
+- **Brillouin zone** — the fundamental cell of reciprocal space; band
+  structures plot electron energies along paths between its
+  high-symmetry points (Gamma, X, W, L, K).
+- **Reciprocal space** — the space of wavevectors k. A periodic crystal
+  has electronic states labelled by k, so calculations sample k-points
+  instead of one state per atom.
+- **Band** — the set of electron energies E(k) for one state index as k
+  varies; filled bands and empty bands are separated by the band gap
+  in an insulator.
+- **Variational** — the DFT total energy is an upper bound: a better
+  (larger-basis) calculation can only lower it toward the true value,
+  which is why energy falls as ecutwfc increases.
+- **Climbing image** — in NEB, the highest-energy image is pushed up
+  along the path to sit exactly at the saddle point, giving the
+  migration barrier directly.

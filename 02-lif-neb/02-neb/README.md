@@ -1,5 +1,7 @@
 # Lesson 5 — LiF climbing-image NEB: how expensive is one Li hop?
 
+> New to a technical word here? See the [glossary](../../GLOSSARY.md).
+
 **Status: complete (20 December 2026).** Lesson 4 built and relaxed the
 two endpoints: a charged Li⁺ vacancy at site A (endpoint 1) and the
 same vacancy at neighbouring site B (endpoint 2). This lesson connects

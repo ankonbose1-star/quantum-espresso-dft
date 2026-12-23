@@ -1,5 +1,7 @@
 # Lesson 1: MgO bulk — cutoff and k-point convergence
 
+> New to a technical word here? See the [glossary](../../GLOSSARY.md).
+
 > Status: Complete (18 December 2026)
 > Production settings chosen: `ecutwfc = 90 Ry`, `ecutrho = 540 Ry` (dual 6×),
 > k-grid `8×8×8`. Every number below comes from an output file in this folder.

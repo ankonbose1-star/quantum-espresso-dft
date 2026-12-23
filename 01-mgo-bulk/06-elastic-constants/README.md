@@ -184,8 +184,7 @@ zero: the true minimum sits slightly higher. A Birch–Murnaghan fit
 of E(V) gives **B = 153.1 GPa**, equilibrium A₀ = 4.2491 Å
 (consistent with Lesson 2's vc-relax), and B′ = 4.19. B is below the
 experimental ~160 GPa, as predicted — PBE's larger lattice is a
-softer lattice. Lesson 2's rough estimate from P/(ΔV/V) pointed the
-same way; this is that estimate done properly.
+softer lattice.
 
 Sanity check on the conventional cell before straining it: unstrained
 energy −302.15472491 Ry, i.e. −75.53868123 Ry per primitive cell,

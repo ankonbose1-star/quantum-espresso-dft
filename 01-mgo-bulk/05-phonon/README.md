@@ -51,9 +51,9 @@ under `outputs/`, so copy them next to the inputs or run from
 
 At Gamma (first row of [`outputs/MgO.freq.gp`](outputs/MgO.freq.gp)):
 
-- Acoustic modes: 0 cm⁻¹, as they must be.
-- TO modes: 372.3 cm⁻¹.
-- LO mode: 681.7 cm⁻¹.
+- Acoustic modes: 0 cm⁻¹ (printed as `-0.0000`), as they must be.
+- TO modes: degenerate at 372.3 cm⁻¹.
+- LO mode: 681.7 cm⁻¹, so the LO-TO splitting is about 309 cm⁻¹.
 
 The LO-TO splitting is large because MgO is ionic: the longitudinal
 mode creates a macroscopic electric field that stiffens it. No negative
@@ -61,13 +61,23 @@ frequencies anywhere on the path, so the structure is dynamically
 stable at this lattice parameter. In the phonon DOS the low part is
 mostly Mg and the high part mostly O, because O is lighter.
 
-- At Gamma the three acoustic modes are 0 cm⁻¹ (printed as `-0.0000`
-  in `outputs/MgO.freq.gp`); a clearly non-zero value there would mean
-  a broken acoustic sum rule or an unconverged run.
-- The two TO modes are degenerate at 372.3 cm⁻¹ and the LO mode is at
-  681.7 cm⁻¹, so the LO-TO splitting is about 309 cm⁻¹.
-- Scan the whole `outputs/MgO.freq.gp` file: no frequency is negative,
-  which is the dynamical-stability check for this structure.
+One raw value needs explaining, because it looks like a contradiction.
+In `outputs/MgO.dyn1` — the raw DFPT output at Gamma, before any
+post-processing — the three acoustic modes print as 24.7 cm⁻¹, not 0,
+and all three optical modes print at 372.7 cm⁻¹ with no LO-TO split.
+The zeros and the split appear only after `q2r.x`/`matdyn.x` apply the
+acoustic sum rule (`zasr`/`asr = 'crystal'` in the inputs) and the
+non-analytic correction from the dielectric tensor and Born charges.
+So a small non-zero acoustic frequency in the raw `dyn` file is normal
+numerical noise that the sum rule removes; it is the corrected
+dispersion (`MgO.freq.gp`) that must show 0 at Gamma. A large value
+that survives the sum rule would be the real warning sign.
+
+Honest limitation: I did not test q-grid convergence. The dispersion
+comes from interpolating a 4×4×4 DFPT q-grid; a denser grid (6×6×6)
+might shift the interpolated branches between high-symmetry points.
+The Gamma TO/LO values are computed directly, so they are the least
+affected part.
 
 ![MgO phonon dispersion](figures/MgO_phonon_dispersion_dos.png)
 

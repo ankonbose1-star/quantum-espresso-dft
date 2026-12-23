@@ -77,7 +77,10 @@ PBEsol's equilibrium lattice is smaller than experiment, opposite to
 PBE on MgO (+42 kbar, expansion). The sign of the converged pressure
 already told us prediction 2 was wrong, before the vc-relax ran. Stress
 also converges slower than energy (−11.5 kbar at 60 Ry vs −13.0 at
-80 Ry); that ~1.4 kbar uncertainty shifts A by only ~0.003 Å, recorded
+80 Ry) and not monotonically (−17.1, −11.5, −11.5, −12.9, −13.0 kbar
+from 40 to 80 Ry; the k-grid scan shows the same kind of fluctuation,
+so pressure at this level carries ~1–2 kbar of numerical noise);
+that uncertainty shifts A by only ~0.003 Å, recorded
 here honestly rather than hidden.
 
 **ecutrho** (ecutwfc = 60 Ry, 8×8×8): 360 Ry → −63.16021832,
@@ -184,8 +187,9 @@ band**, not the physical vacancy. It still converged and the
 endpoints still matched, which is why it survived until an audit
 cross-checked the electron count and noticed the Lesson 5 smearing
 shift. The endpoints were rerun with `tot_charge = -1` (on AWS,
-QE v.7.6, 8 cores; inputs published as run, so `pseudo_dir` points
-in the raw output logs only — inputs use `./pseudo`) and every number
+QE v.7.6, 8 cores; the published inputs use the generic
+`pseudo_dir = './pseudo'`, while the raw output logs still show the
+AWS path `/home/ubuntu/pseudo/...` from the actual run) and every number
 below is from the corrected outputs. With the correct charge the
 cell is a true wide-gap insulator and `occupations = 'fixed'`
 converges cleanly in under a minute per endpoint. Honest scope note: a periodically repeated charged

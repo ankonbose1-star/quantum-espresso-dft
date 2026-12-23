@@ -30,6 +30,7 @@ Start with Lesson 1 and work in order. Every lesson follows the same pattern:
 | [5](02-lif-neb/02-neb/README.md) | LiF supercell | Climbing-image NEB migration barrier between the Lesson 4 endpoints (0.713 eV) | Complete (20 Dec 2026) |
 | [6](01-mgo-bulk/04-band-structure/README.md) | MgO bulk | Band structure along Γ–X–W–Γ–L (direct gap 4.475 eV at Γ) | Complete (21 Dec 2026) |
 | [7](01-mgo-bulk/05-phonon/README.md) | MgO bulk | DFPT phonons: dispersion, DOS, LO–TO splitting (TO 372.3, LO 681.7 cm⁻¹) | Complete (22 Dec 2026) |
+| [8](01-mgo-bulk/06-elastic-constants/README.md) | MgO bulk | Elastic constants from hydrostatic, tetragonal and shear strains (B = 153.1, C11 = 275.9, C12 = 91.7, C44 = 143.1 GPa) | Complete (23 Dec 2026) |
 
 Earlier practice work (SnTe convergence, MoS2 adsorption) is described under
 `00-earlier-practice/`; those files are not uploaded yet, only the README
@@ -37,7 +38,8 @@ labelling their limitations.
 Folder numbers are the order inside each topic, not the lesson number:
 Lesson 4 lives in `02-lif-neb/01-vacancy-endpoints/`, Lesson 5 in
 `02-lif-neb/02-neb/`, Lesson 6 in `01-mgo-bulk/04-band-structure/` and
-Lesson 7 in `01-mgo-bulk/05-phonon/`. Lesson 2 also has a PBEsol
+Lesson 7 in `01-mgo-bulk/05-phonon/` and
+Lesson 8 in `01-mgo-bulk/06-elastic-constants/`. Lesson 2 also has a PBEsol
 extension (A = 4.2167 Å).
 
 File names are kept exactly as the calculations were run, including mixed
@@ -70,7 +72,7 @@ path from when the calculations were run.
 - Quantum ESPRESSO v.7.5 (`pw.x`, `dos.x`, `projwfc.x`, `bands.x`,
   `ph.x`, `q2r.x`, `matdyn.x`); Lesson 4
   endpoint reruns and Lesson 5 `neb.x` ran with v.7.6 on AWS
-- SSSP pseudopotentials (Efficiency set; PBE for Lessons 1–3 and 6–7, PBEsol
+- SSSP pseudopotentials (Efficiency set; PBE for Lessons 1–3 and 6–8, PBEsol
   for Lessons 4–5 and the Lesson 2 extension;
   https://www.materialscloud.org/discover/sssp) — check the SSSP page for
   the recommended cutoffs for your elements before you run.

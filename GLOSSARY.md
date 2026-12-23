@@ -69,9 +69,10 @@ Only words you need to run a step or judge a result are listed.
 - **Band** — the set of electron energies E(k) for one state index as k
   varies; filled bands and empty bands are separated by the band gap
   in an insulator.
-- **Variational** — the DFT total energy is an upper bound: a better
-  (larger-basis) calculation can only lower it toward the true value,
-  which is why energy falls as ecutwfc increases.
+- **Variational** — for a fixed functional and pseudopotential,
+  enlarging the plane-wave basis can only lower the total energy,
+  toward its complete-basis limit (not necessarily the experimental
+  value).
 - **Climbing image** — in NEB, the highest-energy image is pushed up
   along the path to sit exactly at the saddle point, giving the
   migration barrier directly.

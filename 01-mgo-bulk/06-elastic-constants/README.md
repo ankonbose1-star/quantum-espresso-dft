@@ -1,5 +1,7 @@
 # Lesson 8 — MgO elastic constants: how stiff is the crystal?
 
+> New to a technical word here? See the [glossary](../../GLOSSARY.md).
+
 **Status: complete (23 December 2026).** Settings come from
 [Lesson 1](../01-convergence/README.md): ecutwfc = 90 Ry, ecutrho = 540 Ry,
 SSSP PBE Efficiency pseudopotentials. Structure from

@@ -1,5 +1,7 @@
 # Lesson 7 — MgO phonon dispersion
 
+> New to a technical word here? See the [glossary](../../GLOSSARY.md).
+
 I calculated the phonon dispersion of bulk MgO with density-functional
 perturbation theory (DFPT, `ph.x`), then used `q2r.x` and `matdyn.x`
 for the dispersion curve and phonon DOS. This is the vibrational

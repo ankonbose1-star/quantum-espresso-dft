@@ -11,7 +11,7 @@ made, and learn from the mistakes I make along the way.
 An undergraduate who is new to DFT but has seen basic crystal structure
 (unit cell, lattice parameter, Miller indices). I do not assume you know
 Quantum ESPRESSO, pseudopotentials, or convergence testing — those are
-what the lessons teach. Technical words are defined at first use and
+what the lessons teach. Most technical words are defined at first use and
 collected in [GLOSSARY.md](GLOSSARY.md).
 
 ## Before you start
@@ -26,7 +26,18 @@ You need three things, none of them DFT knowledge:
 - Pseudopotential files for Mg, O, Li and F from the SSSP library
   (https://www.materialscloud.org/discover/sssp), placed in a folder
   named `pseudo` next to the input file, or `pseudo_dir` changed to
-  point at your folder. They are not in this repository.
+  point at your folder. They are not in this repository. You need two
+  sets: **PBE** for the MgO lessons, and **PBEsol** for the LiF lessons
+  and the Lesson 2 extension — the functional in the input and the
+  pseudopotential set must match.
+
+Two ideas from solid-state physics appear from Lesson 1. Because a
+crystal repeats, its electronic states are labelled by a wavevector k
+in **reciprocal space**, and calculations sample a grid of k-points
+instead of treating every atom separately. For each state index, the
+energy as k varies forms a **band**; in an insulator the filled and
+empty bands are separated by the band gap. The
+[glossary](GLOSSARY.md) defines both, and Lessons 3 and 6 build on them.
 
 ## How to use this repository
 

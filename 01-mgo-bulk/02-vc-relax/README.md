@@ -1,5 +1,7 @@
 # Lesson 2 — MgO vc-relax: the PBE lattice parameter
 
+> New to a technical word here? See the [glossary](../../GLOSSARY.md).
+
 **Status: complete (18 December 2026).** Settings come from
 [Lesson 1](../01-convergence/README.md): ecutwfc = 90 Ry, ecutrho = 540 Ry,
 8×8×8 k-grid, SSSP PBE Efficiency pseudopotentials, 2-atom primitive cell

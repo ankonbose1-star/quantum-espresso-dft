@@ -1,5 +1,7 @@
 # Lesson 6 — MgO band structure
 
+> New to a technical word here? See the [glossary](../../GLOSSARY.md).
+
 I am still learning DFT. In Lesson 3, my DOS gave a PBE gap of 4.48 eV,
 but a DOS cannot say *where* in k-space the gap lives. This lesson
 answers that question with a band structure along a chosen path through

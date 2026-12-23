@@ -1,5 +1,7 @@
 # Lesson 3 — MgO DOS/PDOS: anatomy right, gap wrong
 
+> New to a technical word here? See the [glossary](../../GLOSSARY.md).
+
 **Status: complete (18 December 2026).** Structure from
 [Lesson 2](../02-vc-relax/README.md): A = 4.249 Å (PBE-relaxed), settings
 from [Lesson 1](../01-convergence/README.md): ecutwfc = 90 Ry,

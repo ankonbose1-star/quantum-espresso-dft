@@ -47,9 +47,30 @@ capitalisation (`MgO_scf.in`, `MgO_DOS.in`) — renaming them afterwards would
 break the link between an input, its output, and the lesson text. On Linux,
 file names are case-sensitive; that is one of the mistakes Lesson 3 records.
 
-Python scripts in the lessons need only `numpy`, `matplotlib` and `ase`
-(Lesson 4 structure scripts):
-`pip install -r requirements.txt`.
+## Setup: my environment
+
+I run Quantum ESPRESSO inside a Miniforge (conda) environment named
+`dft_lab`, so updates to my system or base environment do not break it.
+[environment.yml](environment.yml) recreates that environment, including
+Quantum ESPRESSO itself (conda-forge package name `qe`; my install is
+PWSCF v.7.5):
+
+```bash
+conda env create -f environment.yml
+conda activate dft_lab
+pw.x --version
+```
+
+Activate `dft_lab` before every run. This matters: my base environment
+has an older `pw.x`, so running without activating silently uses the
+wrong version. Check the version line in your output file.
+
+[requirements.txt](requirements.txt) is different: it is for pip and
+lists only the Python packages the lesson scripts need (`numpy`,
+`matplotlib`, `ase`). Quantum ESPRESSO is not a Python package and
+cannot be installed with pip, so it belongs in `environment.yml`, not
+in `requirements.txt`. If you already have QE installed another way,
+`pip install -r requirements.txt` is enough for the scripts.
 
 Inputs use `pseudo_dir = './pseudo'`: put your SSSP pseudopotentials in
 a folder named `pseudo` next to the input file, or change `pseudo_dir`

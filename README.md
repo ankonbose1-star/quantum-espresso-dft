@@ -6,6 +6,28 @@ It is a step-by-step record of small, well-understood systems, written so that
 another student can repeat each calculation, understand why each choice was
 made, and learn from the mistakes I make along the way.
 
+## Who this is for
+
+An undergraduate who is new to DFT but has seen basic crystal structure
+(unit cell, lattice parameter, Miller indices). I do not assume you know
+Quantum ESPRESSO, pseudopotentials, or convergence testing — those are
+what the lessons teach. Technical words are defined at first use and
+collected in [GLOSSARY.md](GLOSSARY.md).
+
+## Before you start
+
+You need three things, none of them DFT knowledge:
+
+- A Linux terminal you can type commands in (`cd`, `ls`, running a
+  program with an input file). On Windows, WSL with Ubuntu works.
+- Quantum ESPRESSO installed (see Setup below), plus `mpirun` to run it
+  on several CPU cores: `mpirun -np 4 pw.x -in MgO.in > MgO.out` means
+  "run pw.x on 4 cores, read MgO.in, save the output to MgO.out".
+- Pseudopotential files for Mg, O, Li and F from the SSSP library
+  (https://www.materialscloud.org/discover/sssp), placed in a folder
+  named `pseudo` next to the input file, or `pseudo_dir` changed to
+  point at your folder. They are not in this repository.
+
 ## How to use this repository
 
 Start with Lesson 1 and work in order. Every lesson follows the same pattern:
@@ -61,9 +83,11 @@ conda activate dft_lab
 pw.x --version
 ```
 
-Activate `dft_lab` before every run. This matters: my base environment
+Activate `dft_lab` before every run. This matters on my machine because
+my base environment (the default conda environment, outside `dft_lab`)
 has an older `pw.x`, so running without activating silently uses the
-wrong version. Check the version line in your output file.
+wrong version. If QE is installed only once on your machine, you do not
+have this problem — just check the version line in your output file.
 
 [requirements.txt](requirements.txt) is different: it is for pip and
 lists only the Python packages the lesson scripts need (`numpy`,
@@ -92,7 +116,8 @@ path from when the calculations were run.
 
 - Quantum ESPRESSO v.7.5 (`pw.x`, `dos.x`, `projwfc.x`, `bands.x`,
   `ph.x`, `q2r.x`, `matdyn.x`); Lesson 4
-  endpoint reruns and Lesson 5 `neb.x` ran with v.7.6 on AWS
+  endpoint reruns and Lesson 5 `neb.x` ran with v.7.6 on AWS (a rented
+  cloud computer; a laptop runs the same inputs, just slower)
 - SSSP pseudopotentials (Efficiency set; PBE for Lessons 1–3 and 6–8, PBEsol
   for Lessons 4–5 and the Lesson 2 extension;
   https://www.materialscloud.org/discover/sssp) — check the SSSP page for

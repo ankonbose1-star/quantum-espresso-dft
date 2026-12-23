@@ -79,7 +79,8 @@ limitation of the functional, not a convergence failure.
 ## 6. Common mistakes (actually made here)
 
 My first bands run read an old SCF charge density from before the
-vc-relax (A = 4.212 Å), so it gave a gap of 4.851 eV. An audit caught
+vc-relax (A = 4.212 Å), so it gave a gap of 4.851 eV (the raw output
+of that wrong run was not kept). An audit caught
 the `alat` vs `celldm(1)` mismatch in the output. Rerunning the SCF
 and bands cleanly at A = 4.249 Å gave 4.475 eV. Lesson: a
 non-self-consistent run silently trusts the density it finds, so check

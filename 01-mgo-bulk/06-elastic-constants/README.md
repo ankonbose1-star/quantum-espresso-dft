@@ -94,8 +94,9 @@ points took 6–19 s each; the 8-atom conventional-cell runs took
 about 1–3 minutes each. I did not edit thirteen inputs by hand. Each
 scan is a loop over a template, changing only the strained quantity
 and `prefix`, running each point sequentially — not through my `qe`
-shell function, which backgrounds jobs and would have started all of
-them at once on 4 cores. The snippets below are the ones I used
+shell function (a personal shortcut on my laptop that backgrounds jobs;
+if you do not have one, the plain `mpirun` commands below are all you
+need), which would have started all of them at once on 4 cores. The snippets below are the ones I used
 (template names as published here); they write the inputs in
 [`inputs/`](inputs/) and the outputs beside them.
 
@@ -184,8 +185,7 @@ zero: the true minimum sits slightly higher. A Birch–Murnaghan fit
 of E(V) gives **B = 153.1 GPa**, equilibrium A₀ = 4.2491 Å
 (consistent with Lesson 2's vc-relax), and B′ = 4.19. B is below the
 experimental ~160 GPa, as predicted — PBE's larger lattice is a
-softer lattice. Lesson 2's rough estimate from P/(ΔV/V) pointed the
-same way; this is that estimate done properly.
+softer lattice.
 
 Sanity check on the conventional cell before straining it: unstrained
 energy −302.15472491 Ry, i.e. −75.53868123 Ry per primitive cell,

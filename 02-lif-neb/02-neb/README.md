@@ -113,7 +113,10 @@ v.7.6) because my laptop (4 cores, QE v.7.5) needed
 ~85 s per SCF is roughly 2 hours. Raw files are in `outputs/`
 (`LiF_neb.out`, `.path`, `.int`, `.crd`, `.axsf`, `.xyz`, plus
 `pw_1.in` / `pw_2.in`, the two endpoint inputs neb.x generates
-from FIRST_IMAGE and LAST_IMAGE — not images 1 and 2 of the band);
+from FIRST_IMAGE and LAST_IMAGE — not images 1 and 2 of the band;
+note these two files were hand-edited after generation to replace
+the machine-specific `pseudo_dir` with `./pseudo`, so they are not
+byte-for-byte raw);
 the final profile data is
 `data/LiF_neb.dat`, plotted by `scripts/plot_barrier.py`.
 
@@ -173,7 +176,8 @@ image-count convergence are the obvious next tests (§7).
    at 0.01–0.05 Ry at `mixing_beta` 0.2, 0.1 and 0.05, on laptop
    and VM — and Gaussian smearing (`degauss = 0.01`) was used to
    force convergence, giving a barrier of 0.669 eV for the wrong
-   system. An external audit caught it by cross-checking energies:
+   system (the raw outputs of that wrong-charge run were not kept).
+   An external audit caught it by cross-checking energies:
    smearing had shifted the frozen endpoints by 0.142 eV, impossible
    for a closed-shell insulator. With `tot_charge = -1` (78
    electrons, 39 filled bands) `occupations = 'fixed'` converges

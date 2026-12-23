@@ -9,7 +9,7 @@ teaches more than a right answer copied from an output file.
 
 This guide turns that habit into a method. Each example below gives you
 **options first**. Choose one, write your reason in one sentence, and only
-then open the answer. The examples are real: they come from Lessons 1–7
+then open the answer. The examples are real: they come from Lessons 1–8
 (MgO bulk, then LiF vacancy endpoints and NEB) in this repository, including the
 predictions that were wrong.
 
@@ -234,6 +234,29 @@ Much higher, and not equal. TO is 372.3 cm⁻¹ and LO is 681.7 cm⁻¹. Phonon
 frequency follows bond stiffness and atomic mass, not the electronic
 band gap. MgO is ionic, so the longitudinal mode builds a macroscopic
 electric field that stiffens it — that is the LO–TO splitting.
+
+</details>
+
+### Example 11 — Softer lattice, softer modulus?
+
+PBE gives MgO a larger lattice than experiment (4.249 Å vs 4.212 Å,
+Lesson 2). The experimental bulk modulus is about 160 GPa. In Lesson 8,
+the PBE bulk modulus will be, and the largest elastic constant will be:
+
+- A. Above 160 GPa; C12 largest.
+- B. Below 160 GPa; C11 largest.
+- C. Below 160 GPa; C44 largest.
+
+<details>
+<summary>Answer and mechanism</summary>
+
+**B.** The PBE bulk modulus is **153.1 GPa**, below experiment: a larger
+equilibrium lattice means softer bonds, so the crystal resists compression
+less. The constants order as **C11 = 275.9 GPa > C44 = 143.1 GPa >
+C12 = 91.7 GPa**. Pulling along x stretches Mg–O bonds directly, so C11
+is strongest; shear bends the bond network, so C44 is in between; the
+transverse response C12 is indirect, so it is weakest. Read the lattice
+error first — its sign already hints at the modulus error.
 
 </details>
 

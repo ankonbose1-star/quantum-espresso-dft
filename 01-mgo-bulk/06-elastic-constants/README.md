@@ -91,11 +91,69 @@ carries that minus sign explicitly.
 
 PWSCF v.7.5, 4 MPI processes on my laptop (i7-8565U). The hydrostatic
 points took 6–19 s each; the 8-atom conventional-cell runs took
-about 1–3 minutes each. I generated the strained inputs with a small
-Python loop over the template (changing only `CELL_PARAMETERS` and
-`prefix`), running each point sequentially — not through my `qe`
+about 1–3 minutes each. I did not edit thirteen inputs by hand. Each
+scan is a loop over a template, changing only the strained quantity
+and `prefix`, running each point sequentially — not through my `qe`
 shell function, which backgrounds jobs and would have started all of
-them at once on 4 cores.
+them at once on 4 cores. The snippets below are the ones I used
+(template names as published here); they write the inputs in
+[`inputs/`](inputs/) and the outputs beside them.
+
+Hydrostatic scan — a shell loop with `sed` over `MgO_hydrostatic.in`:
+
+```bash
+for a in 4.2065 4.2278 4.249 4.2702 4.2915; do
+  sed -e "s/A = 4.249/A = $a/" \
+      -e "s/prefix = 'MgO_mod'/prefix = 'MgO_mod_$a'/" \
+      MgO_hydrostatic.in > inputs/MgO_mod_$a.in
+  mpirun -np 4 pw.x -in inputs/MgO_mod_$a.in > outputs/MgO_mod_$a.out
+done
+```
+
+Tetragonal strain — a Python loop over `MgO_conv.in`, replacing the
+whole `CELL_PARAMETERS` card:
+
+```bash
+python3 - << 'EOF'
+import subprocess
+text = open('MgO_conv.in').read()
+for name, a, c in [('p010',4.2065,4.3340),('p005',4.2278,4.2915),
+                   ('m005',4.2702,4.2065),('m010',4.2915,4.1640)]:
+    cell = f"CELL_PARAMETERS angstrom\n  {a}  0.0  0.0\n  0.0  {a}  0.0\n  0.0  0.0  {c}\n"
+    new = text.split('CELL_PARAMETERS')[0] + cell
+    new = new.replace("prefix = 'MgO_mod'", f"prefix = 'MgO_tet_{name}'")
+    open(f'inputs/MgO_tet_{name}.in','w').write(new)
+    with open(f'outputs/MgO_tet_{name}.out','w') as out:
+        subprocess.run(['mpirun','-np','4','pw.x','-in',f'inputs/MgO_tet_{name}.in'], stdout=out)
+    print(name, 'done')
+EOF
+```
+
+Shear strain — the same loop, tilting the second cell vector:
+
+```bash
+python3 - << 'EOF'
+import subprocess
+text = open('MgO_conv.in').read()
+for name, s in [('p010',0.04249),('p005',0.021245),
+                ('m005',-0.021245),('m010',-0.04249)]:
+    cell = f"CELL_PARAMETERS angstrom\n  4.249  0.0  0.0\n  {s}  4.249  0.0\n  0.0  0.0  4.249\n"
+    new = text.split('CELL_PARAMETERS')[0] + cell
+    new = new.replace("prefix = 'MgO_mod'", f"prefix = 'MgO_shr_{name}'")
+    open(f'inputs/MgO_shr_{name}.in','w').write(new)
+    with open(f'outputs/MgO_shr_{name}.out','w') as out:
+        subprocess.run(['mpirun','-np','4','pw.x','-in',f'inputs/MgO_shr_{name}.in'], stdout=out)
+    print(name, 'done')
+EOF
+```
+
+Reading the results back without the SCF iteration lines:
+
+```bash
+grep -H -E "^!|P=" outputs/MgO_mod_*.out
+grep -A3 "total   stress" outputs/MgO_tet_*.out
+grep -A3 "total   stress" outputs/MgO_shr_*.out
+```
 
 Analysis (parses `outputs/`, writes [`data/`](data/) CSVs and the
 figures; paths are anchored to the script, so it runs from anywhere):

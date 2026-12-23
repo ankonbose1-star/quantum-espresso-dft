@@ -9,8 +9,6 @@ dependencies:
   - qe
   - ase
   - pymatgen
-  - scikit-learn
   - pandas
-  - matminer
   - numpy
   - matplotlib

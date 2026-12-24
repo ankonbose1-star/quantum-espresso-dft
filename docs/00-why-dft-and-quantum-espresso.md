@@ -7,8 +7,10 @@ learning it at all, and why I chose Quantum ESPRESSO.
 
 A material's properties — whether it conducts, how stiff it is, how
 ions move through it — come from its atoms and electrons. Experiments
-measure these properties, but they do not always show the microscopic
-reason behind them, and some experiments are expensive or difficult.
+measure these properties, and techniques like diffraction and
+spectroscopy reveal a great deal about microscopic structure. Still,
+some mechanisms are hard to isolate experimentally, and some
+experiments are expensive or difficult.
 Computation gives another way: build a model of the crystal, calculate,
 and see how the atomic structure and the electrons produce the property.
 It does not replace experiment. It helps explain it.
@@ -34,14 +36,18 @@ Two ideas make this legitimate. The Hohenberg–Kohn theorems say the
 ground-state density determines the ground-state properties of the
 system. The Kohn–Sham formalism then turns the interacting-electron
 problem into a set of single-electron equations in an effective
-potential, solved self-consistently: guess a density, build the
+potential. In principle this formulation is exact; in practice one
+part of it must be approximated, as the next section explains. The
+equations are solved self-consistently: guess a density, build the
 potential, solve for new states, get a new density, repeat until it
 stops changing. That loop is the SCF calculation in every lesson here.
 
 ## The approximation I must not forget
 
 One part of DFT is not known exactly: the exchange–correlation
-functional. Practical calculations approximate it — LDA, PBE, PBEsol.
+functional. Practical calculations approximate it — LDA, PBE and PBEsol
+are approximations to that one functional, not different versions of
+DFT itself.
 This is why my results are never exact. In Lesson 3, PBE gives MgO a
 band gap of 4.48 eV, while the experimental gap is about 7.8 eV. The
 calculation converged, the input was correct, and the answer is still
@@ -60,9 +66,12 @@ reasons:
 - **It has many functions.** SCF, relaxation, DOS, band structure,
   phonons (DFPT), NEB — everything in these lessons runs in one suite.
 - **Plane waves and pseudopotentials.** QE describes electrons with
-  plane waves, which suits periodic crystals, and uses pseudopotentials
-  so the inert core electrons do not need full treatment. That keeps
-  calculations possible on my laptop.
+  plane waves, which suits periodic crystals, and uses pseudopotentials:
+  the explicit treatment of core electrons is replaced by an effective
+  electron–ion interaction, so the calculation focuses on the chemically
+  relevant valence electrons. That keeps calculations possible on my
+  laptop. A pseudopotential is itself an approximation, and its quality
+  depends on how it was constructed.
 
 QE is not better than every other package. It is capable, free, and
 accessible — the right starting point for a student.
@@ -98,3 +107,20 @@ they are where I learned the most.
 The point is not to generate numbers. It is to understand how the
 electrons and atoms inside a material produce the properties we
 measure — and to know how much to trust each calculation along the way.
+
+## References
+
+The foundations this lesson rests on:
+
+1. Hohenberg, P. & Kohn, W. (1964). Inhomogeneous Electron Gas.
+   *Physical Review*, 136, B864–B871. https://doi.org/10.1103/PhysRev.136.B864
+2. Kohn, W. & Sham, L. J. (1965). Self-Consistent Equations Including
+   Exchange and Correlation Effects. *Physical Review*, 140, A1133–A1138.
+   https://doi.org/10.1103/PhysRev.140.A1133
+3. Giannozzi, P. et al. (2009). QUANTUM ESPRESSO: a modular and
+   open-source software project for quantum simulations of materials.
+   *Journal of Physics: Condensed Matter*, 21, 395502.
+   https://doi.org/10.1088/0953-8984/21/39/395502
+4. Giannozzi, P. et al. (2017). Advanced capabilities for materials
+   modelling with Quantum ESPRESSO. *Journal of Physics: Condensed
+   Matter*, 29, 465901. https://doi.org/10.1088/1361-648X/aa8f79

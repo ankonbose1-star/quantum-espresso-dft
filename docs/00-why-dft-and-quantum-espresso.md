@@ -1,9 +1,7 @@
 # Lesson 0 — Why DFT, and why Quantum ESPRESSO?
 
 I am still learning DFT. Before Lesson 1, I want to write down why I am
-learning it at all, and why I chose Quantum ESPRESSO. This page was
-drafted with AI help from my own explanation, in my own words as far as
-possible.
+learning it at all, and why I chose Quantum ESPRESSO.
 
 ## Why compute materials at all?
 

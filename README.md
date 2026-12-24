@@ -6,6 +6,12 @@ It is a step-by-step record of small, well-understood systems, written so that
 another student can repeat each calculation, understand why each choice was
 made, and learn from the mistakes I make along the way.
 
+## Start here
+
+New to computational materials science or DFT? Begin with
+[Lesson 0 — Why DFT, and why Quantum ESPRESSO?](docs/00-why-dft-and-quantum-espresso.md)
+before the practical lessons.
+
 ## Who this is for
 
 An undergraduate who is new to DFT but has seen basic crystal structure

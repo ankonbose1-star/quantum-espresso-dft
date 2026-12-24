@@ -43,8 +43,8 @@ in the Kohn–Sham formulation, everything not treated explicitly is
 collected into one term, the exchange–correlation functional, whose
 exact form is generally unknown. The equations are solved
 self-consistently: guess a density, build the potential, solve for new
-states, get a new density, and repeat until the change in density and
-total energy is smaller than the convergence criteria I set. That loop
+states, get a new density, and repeat until the estimated SCF error
+falls below `conv_thr`, the threshold I set in the input. That loop
 is the SCF calculation in every lesson here.
 
 ## The approximation I must not forget
@@ -54,7 +54,7 @@ functional. Practical calculations approximate it — LDA, PBE and PBEsol
 are approximations to that one functional, not different versions of
 DFT itself.
 This is why my results are never exact. In Lesson 3, PBE gives MgO a
-band gap of 4.48 eV, while the experimental gap is about 7.8 eV. The
+band gap of 4.48 eV, while the experimental gap is about 7.8 eV [5]. The
 calculation converged, the input was correct, and the answer is still
 far from experiment. A major reason is the well-known tendency of
 semilocal functionals like PBE to underestimate semiconductor and
@@ -85,7 +85,7 @@ accessible — the right starting point for a student.
 
 ## The workflow in this repository
 
-Every lesson follows the same chain:
+The lessons together follow this chain:
 
 1. **Structure** — build and understand the crystal first.
 2. **SCF** — solve self-consistently for the density and energy.
@@ -132,3 +132,6 @@ The foundations this lesson rests on:
 4. Giannozzi, P. et al. (2017). Advanced capabilities for materials
    modelling with Quantum ESPRESSO. *Journal of Physics: Condensed
    Matter*, 29, 465901. https://doi.org/10.1088/1361-648X/aa8f79
+5. Whited, R. C., Flaten, C. J. & Walker, W. C. (1973). Exciton
+   thermoreflectance of MgO and CaO. *Solid State Communications*, 13,
+   1903–1905. https://doi.org/10.1016/0038-1098(73)90754-0

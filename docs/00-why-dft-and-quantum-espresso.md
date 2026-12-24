@@ -20,27 +20,32 @@ It does not replace experiment. It helps explain it.
 In principle, everything about the electrons is in the many-electron
 Schrödinger equation. In practice, we cannot solve it directly. The
 wavefunction of N electrons depends on 3N coordinates — three for every
-electron — so it grows impossibly large as the system grows. No computer
-can store or solve that for a real material. We need a smarter
-formulation that keeps the quantum physics but throws away the
-impossible part.
+electron — so an exact treatment becomes computationally intractable
+for most realistic materials. Approximate many-body methods exist, but
+for everyday materials work we need a more practical framework that
+keeps the quantum physics without the impossible cost.
 
 ## DFT: density instead of wavefunction
 
 Density functional theory does exactly that. Instead of the wavefunction,
 DFT works with the **electron density** — how much electronic charge is
 at each point in space. The density depends on only 3 coordinates,
-whether the system has ten electrons or ten thousand.
+whether the system has ten electrons or ten thousand. The cost still
+grows with system size — the Kohn–Sham equations below must be solved
+for more electronic states — but the problem becomes tractable.
 
 Two ideas make this legitimate. The Hohenberg–Kohn theorems say the
 ground-state density determines the ground-state properties of the
 system. The Kohn–Sham formalism then turns the interacting-electron
 problem into a set of single-electron equations in an effective
-potential. In principle this formulation is exact; in practice one
-part of it must be approximated, as the next section explains. The
-equations are solved self-consistently: guess a density, build the
-potential, solve for new states, get a new density, repeat until it
-stops changing. That loop is the SCF calculation in every lesson here.
+potential. The theoretical foundation of ground-state DFT is exact;
+in the Kohn–Sham formulation, everything not treated explicitly is
+collected into one term, the exchange–correlation functional, whose
+exact form is generally unknown. The equations are solved
+self-consistently: guess a density, build the potential, solve for new
+states, get a new density, and repeat until the change in density and
+total energy is smaller than the convergence criteria I set. That loop
+is the SCF calculation in every lesson here.
 
 ## The approximation I must not forget
 
@@ -51,8 +56,9 @@ DFT itself.
 This is why my results are never exact. In Lesson 3, PBE gives MgO a
 band gap of 4.48 eV, while the experimental gap is about 7.8 eV. The
 calculation converged, the input was correct, and the answer is still
-far from experiment, because the approximation itself has a known
-weakness. Converged does not mean accurate. I try to remember that in
+far from experiment. A major reason is the well-known tendency of
+semilocal functionals like PBE to underestimate semiconductor and
+insulator band gaps. Converged does not mean accurate. I try to remember that in
 every lesson.
 
 ## Why Quantum ESPRESSO?
@@ -69,8 +75,9 @@ reasons:
   plane waves, which suits periodic crystals, and uses pseudopotentials:
   the explicit treatment of core electrons is replaced by an effective
   electron–ion interaction, so the calculation focuses on the chemically
-  relevant valence electrons. That keeps calculations possible on my
-  laptop. A pseudopotential is itself an approximation, and its quality
+  relevant valence electrons. This reduces the computational cost and
+  makes many periodic-solid calculations possible on my laptop. A
+  pseudopotential is itself an approximation, and its quality
   depends on how it was constructed.
 
 QE is not better than every other package. It is capable, free, and
@@ -92,7 +99,8 @@ convergence, because nothing after it means anything if the numbers are
 not stable. The later lessons build on it:
 [relaxation](../01-mgo-bulk/02-vc-relax/README.md),
 [DOS](../01-mgo-bulk/03-dos-pdos/README.md),
-[defects and NEB](../02-lif-neb/01-vacancy-endpoints/README.md),
+[defects](../02-lif-neb/01-vacancy-endpoints/README.md),
+[NEB](../02-lif-neb/02-neb/README.md),
 [band structure](../01-mgo-bulk/04-band-structure/README.md),
 [phonons](../01-mgo-bulk/05-phonon/README.md) and
 [elastic constants](../01-mgo-bulk/06-elastic-constants/README.md).

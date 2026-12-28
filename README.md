@@ -121,7 +121,7 @@ path from when the calculations were run.
 ## Ground rules I follow here
 
 - Convergence before production runs: no result rests on untested settings.
-- Every number in a lesson comes from an output file in this repository.
+- Every calculated result in a lesson is traceable to an output file in this repository or to documented post-processing of one. Experimental values, predictions, and estimates are labelled as such.
 - Pseudopotentials are named and sourced, not redistributed here.
 - Unpublished research systems stay private; only textbook systems are public.
 - If a lesson contains a mistake, I correct it and note what changed.
